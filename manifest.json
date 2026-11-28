@@ -1,10 +1,11 @@
 {
   "name": "Nio Air Copilot",
   "short_name": "Nio Air",
-  "description": "Live & Offline Winter Smog, IAQ & Community Action Hub",
-  "start_url": "./index.html",
+  "description": "Air quality monitoring, natural bio-purification, respiratory care, and community action PWA.",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1120",
+  "background_color": "#0c121e",
   "theme_color": "#0f172a",
   "icons": [
     {
