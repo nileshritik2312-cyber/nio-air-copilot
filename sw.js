@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nio-air-copilot-v9';
+const CACHE_NAME = 'nio-air-copilot-v11';
 const ASSETS = [
   './',
   './index.html',
