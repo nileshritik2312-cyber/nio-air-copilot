@@ -3,28 +3,72 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" id="metaThemeColor" content="#0b1120" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <title>Nio Air Copilot — Air Quality, Nature & Community Hub</title>
   <style>
-    :root {
-      --bg: #0c121e;
-      --surface: rgba(24, 33, 52, 0.82);
-      --surface-solid: #161f33;
+    :root,
+    [data-theme="obsidian"] {
+      --bg: #0b1120;
+      --surface: rgba(19, 28, 46, 0.86);
+      --surface-solid: #131c31;
       --surface-pill: rgba(255, 255, 255, 0.08);
-      --border: rgba(255, 255, 255, 0.11);
+      --border: rgba(148, 163, 184, 0.18);
       --text: #f8fafc;
       --muted: #cbd5e1;
       --subtle: #94a3b8;
-      --accent: #7dd3fc;
+      --accent: #38bdf8;
+      --accent-ink: #042f49;
       --green: #4ade80;
       --yellow: #facc15;
       --orange: #fb923c;
       --red: #f87171;
       --purple: #c084fc;
-      --hero-grad: linear-gradient(145deg, #451a24 0%, #2a1628 48%, #131b2e 100%);
+      --shadow: 0 16px 36px rgba(2, 6, 23, 0.45);
+      --hero-grad: linear-gradient(135deg, #3b1725 0%, #1e1b38 52%, #0f172a 100%);
     }
+
+    [data-theme="eco"] {
+      --bg: #091714;
+      --surface: rgba(16, 38, 33, 0.88);
+      --surface-solid: #112924;
+      --surface-pill: rgba(74, 222, 128, 0.1);
+      --border: rgba(74, 222, 128, 0.22);
+      --text: #f0fdf4;
+      --muted: #bbf7d0;
+      --subtle: #86efac;
+      --accent: #34d399;
+      --accent-ink: #022c22;
+      --green: #4ade80;
+      --yellow: #fde047;
+      --orange: #fb923c;
+      --red: #f87171;
+      --purple: #c084fc;
+      --shadow: 0 16px 36px rgba(2, 20, 15, 0.5);
+      --hero-grad: linear-gradient(135deg, #133b2e 0%, #0f2c33 52%, #091714 100%);
+    }
+
+    [data-theme="daylight"] {
+      --bg: #f1f5f9;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #ffffff;
+      --surface-pill: rgba(15, 23, 42, 0.05);
+      --border: rgba(15, 23, 42, 0.12);
+      --text: #0f172a;
+      --muted: #334155;
+      --subtle: #64748b;
+      --accent: #0284c7;
+      --accent-ink: #ffffff;
+      --green: #16a34a;
+      --yellow: #ca8a04;
+      --orange: #ea580c;
+      --red: #dc2626;
+      --purple: #9333ea;
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+      --hero-grad: linear-gradient(135deg, #e0f2fe 0%, #f0fdf4 55%, #ffffff 100%);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Google Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -33,10 +77,11 @@
       line-height: 1.5;
       padding-bottom: 5.5rem;
       min-height: 100vh;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .top-bar {
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
       padding: 1rem 1.25rem 0.5rem;
       display: flex;
@@ -47,30 +92,34 @@
     }
     .brand { display: flex; align-items: center; gap: 0.65rem; }
     .brand-logo { width: 40px; height: 40px; border-radius: 11px; border: 1px solid var(--border); }
-    .brand-title { font-size: 1.08rem; font-weight: 700; }
-    .top-actions { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
-    .lang-btn {
+    .brand-title { font-size: 1.08rem; font-weight: 700; letter-spacing: -0.01em; }
+    .top-actions { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+
+    .ctrl-select {
       background: var(--surface-solid);
       border: 1px solid var(--border);
-      color: var(--accent);
-      padding: 0.38rem 0.8rem;
+      color: var(--text);
+      padding: 0.38rem 0.75rem;
       border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
+      font-size: 0.78rem;
+      font-weight: 600;
       cursor: pointer;
+      outline: none;
     }
+    .ctrl-select:focus { border-color: var(--accent); }
+
     .points-chip {
       background: rgba(74, 222, 128, 0.14);
-      border: 1px solid rgba(74, 222, 128, 0.4);
-      color: #bbf7d0;
+      border: 1px solid rgba(74, 222, 128, 0.38);
+      color: var(--text);
       padding: 0.38rem 0.85rem;
       border-radius: 999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
     }
 
     .container {
-      max-width: 1040px;
+      max-width: 1060px;
       margin: 0 auto;
       padding: 0.75rem 1.25rem;
       display: grid;
@@ -85,7 +134,7 @@
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      box-shadow: var(--shadow);
     }
     .search-shell input {
       flex: 1;
@@ -106,10 +155,11 @@
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      transition: transform 0.12s ease, opacity 0.15s ease;
     }
-    .pill-btn:hover { background: rgba(255, 255, 255, 0.15); }
-    .pill-btn.primary { background: #7dd3fc; color: #082f49; border-color: transparent; }
-    .pill-btn.green { background: #4ade80; color: #052e16; border-color: transparent; }
+    .pill-btn:active { transform: scale(0.98); }
+    .pill-btn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
+    .pill-btn.green { background: #22c55e; color: #052e16; border-color: transparent; }
 
     .city-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
     .chip {
@@ -121,6 +171,7 @@
       font-size: 0.78rem;
       cursor: pointer;
     }
+    .chip:hover { border-color: var(--accent); color: var(--text); }
     .preset-select {
       margin-left: auto;
       background: var(--surface-solid);
@@ -136,10 +187,10 @@
       border: 1px solid var(--border);
       border-radius: 28px;
       padding: 1.55rem 1.7rem;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      box-shadow: var(--shadow);
       display: grid;
       gap: 1.1rem;
-      transition: background 0.45s ease;
+      transition: background 0.4s ease;
     }
     .hero-main { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
     .hero-location { font-size: 1.35rem; font-weight: 700; }
@@ -156,19 +207,20 @@
     }
     .weather-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.45rem; }
     .w-pill {
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: var(--surface-pill);
+      border: 1px solid var(--border);
       border-radius: 999px;
       padding: 0.25rem 0.7rem;
       font-size: 0.78rem;
+      color: var(--text);
     }
     .hero-icon-box {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 0.3rem;
-      background: rgba(0, 0, 0, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 22px;
       padding: 0.85rem 1.15rem;
     }
@@ -185,12 +237,13 @@
       width: 16px;
       height: 16px;
       border-radius: 50%;
-      background: #fff;
+      background: #ffffff;
       border: 3px solid #0f172a;
       transition: left 0.4s ease;
     }
     .hero-advice {
-      background: rgba(0, 0, 0, 0.24);
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 0.75rem 1rem;
       font-size: 0.88rem;
@@ -207,6 +260,7 @@
       padding: 1.2rem 1.3rem;
       display: grid;
       gap: 0.9rem;
+      box-shadow: var(--shadow);
     }
     .card-title-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; }
     .card-title { font-size: 0.98rem; font-weight: 700; }
@@ -214,7 +268,7 @@
     .hourly-strip { display: flex; gap: 0.55rem; overflow-x: auto; padding-bottom: 0.3rem; }
     .hour-tile {
       min-width: 70px;
-      background: rgba(12, 18, 30, 0.55);
+      background: var(--surface-pill);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 0.6rem 0.4rem;
@@ -224,11 +278,11 @@
       align-items: center;
       gap: 0.3rem;
     }
-    .hour-tile.safe-slot { border-color: rgba(125, 211, 252, 0.45); background: rgba(56, 189, 248, 0.1); }
+    .hour-tile.safe-slot { border-color: var(--accent); background: rgba(56, 189, 248, 0.12); }
     .canvas-wrap {
       width: 100%;
       height: 165px;
-      background: rgba(12, 18, 30, 0.5);
+      background: var(--surface-solid);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 0.35rem;
@@ -260,11 +314,11 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .nav-pill.active { background: #e0f2fe; color: #0c4a6e; border-color: transparent; }
+    .nav-pill.active { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1rem; }
     .timer-display {
-      background: rgba(12, 18, 30, 0.55);
+      background: var(--surface-solid);
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 1rem;
@@ -273,7 +327,7 @@
     .timer-digits { font-size: 2.1rem; font-weight: 700; color: var(--accent); margin: 0.25rem 0 0.6rem; }
     .checklist { display: grid; gap: 0.55rem; }
     .task-row, .info-tile {
-      background: rgba(12, 18, 30, 0.48);
+      background: var(--surface-solid);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 0.75rem 0.9rem;
@@ -284,10 +338,10 @@
       font-size: 0.86rem;
     }
     .info-tile { flex-direction: column; align-items: stretch; gap: 0.35rem; }
-    .task-row.done { opacity: 0.62; border-color: rgba(74, 222, 128, 0.45); }
+    .task-row.done { opacity: 0.65; border-color: var(--green); }
 
     .visual-card {
-      background: rgba(12, 18, 30, 0.55);
+      background: var(--surface-solid);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 0.95rem;
@@ -300,8 +354,8 @@
       height: 68px;
       min-width: 68px;
       border-radius: 16px;
-      background: rgba(74, 222, 128, 0.1);
-      border: 1px solid rgba(74, 222, 128, 0.25);
+      background: rgba(74, 222, 128, 0.12);
+      border: 1px solid rgba(74, 222, 128, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -310,19 +364,19 @@
 
     .media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.8rem; }
     .media-post {
-      background: rgba(12, 18, 30, 0.6);
+      background: var(--surface-solid);
       border: 1px solid var(--border);
       border-radius: 18px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
     }
-    .media-post img, .media-post video { width: 100%; height: 150px; object-fit: cover; background: #080d1a; }
+    .media-post img, .media-post video { width: 100%; height: 150px; object-fit: cover; }
     .media-body { padding: 0.75rem; font-size: 0.83rem; display: grid; gap: 0.25rem; }
 
     .scope-tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
     .scope-btn {
-      background: rgba(12, 18, 30, 0.6);
+      background: var(--surface-solid);
       border: 1px solid var(--border);
       color: var(--muted);
       border-radius: 999px;
@@ -330,20 +384,20 @@
       font-size: 0.75rem;
       cursor: pointer;
     }
-    .scope-btn.active { background: var(--accent); color: #082f49; font-weight: 700; border-color: transparent; }
+    .scope-btn.active { background: var(--accent); color: var(--accent-ink); font-weight: 700; border-color: transparent; }
 
     .milestone-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(12, 18, 30, 0.55);
+      background: var(--surface-solid);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 0.55rem 0.75rem;
       font-size: 0.8rem;
     }
     .milestone-row.reached {
-      border-color: rgba(74, 222, 128, 0.55);
+      border-color: var(--green);
       background: rgba(74, 222, 128, 0.1);
     }
 
@@ -353,7 +407,7 @@
       gap: 0.5rem;
     }
     .sub-badge {
-      background: rgba(12, 18, 30, 0.55);
+      background: var(--surface-solid);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 0.6rem 0.45rem;
@@ -365,14 +419,14 @@
       gap: 0.2rem;
     }
     .sub-badge.unlocked {
-      border-color: rgba(250, 204, 21, 0.6);
-      background: linear-gradient(145deg, rgba(250, 204, 21, 0.14), rgba(56, 189, 248, 0.1));
+      border-color: var(--yellow);
+      background: rgba(250, 204, 21, 0.12);
       color: var(--text);
     }
 
     .field-input, .field-select {
       width: 100%;
-      background: rgba(12, 18, 30, 0.65);
+      background: var(--surface-solid);
       border: 1px solid var(--border);
       color: var(--text);
       padding: 0.58rem 0.85rem;
@@ -381,7 +435,7 @@
       outline: none;
     }
     .stat-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; text-align: center; }
-    .stat-pill { background: rgba(12, 18, 30, 0.55); border: 1px solid var(--border); border-radius: 16px; padding: 0.7rem 0.45rem; }
+    .stat-pill { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 16px; padding: 0.7rem 0.45rem; }
     .stat-num { font-size: 1.1rem; font-weight: 700; color: var(--green); }
     .stat-cap { font-size: 0.72rem; color: var(--subtle); }
 
@@ -389,14 +443,14 @@
       position: fixed;
       bottom: 1.25rem;
       left: 1.25rem;
-      background: linear-gradient(135deg, #38bdf8, #818cf8);
-      color: #082f49;
+      background: var(--accent);
+      color: var(--accent-ink);
       border: none;
       border-radius: 999px;
       padding: 0.68rem 1.1rem;
       font-size: 0.86rem;
       font-weight: 800;
-      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.35);
+      box-shadow: var(--shadow);
       cursor: pointer;
       z-index: 180;
     }
@@ -404,31 +458,32 @@
       position: fixed;
       bottom: 4.5rem;
       left: 1.25rem;
-      width: min(360px, calc(100vw - 2.5rem));
-      background: #131c31;
+      width: min(370px, calc(100vw - 2.5rem));
+      background: var(--surface-solid);
       border: 1px solid var(--accent);
       border-radius: 22px;
       padding: 1rem;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+      box-shadow: var(--shadow);
       z-index: 190;
       display: grid;
       gap: 0.65rem;
     }
-    .chat-log { max-height: 190px; overflow-y: auto; display: grid; gap: 0.45rem; font-size: 0.82rem; }
-    .chat-msg { background: rgba(12, 18, 30, 0.75); border: 1px solid var(--border); border-radius: 14px; padding: 0.55rem 0.75rem; }
+    .chat-log { max-height: 200px; overflow-y: auto; display: grid; gap: 0.45rem; font-size: 0.82rem; }
+    .chat-msg { background: var(--surface-pill); border: 1px solid var(--border); border-radius: 14px; padding: 0.55rem 0.75rem; }
 
     .hidden { display: none !important; }
     .toast {
       position: fixed;
       bottom: 1.25rem;
       right: 1.25rem;
-      background: #1e293b;
+      background: var(--surface-solid);
       border: 1px solid var(--accent);
       color: var(--text);
       padding: 0.7rem 1.05rem;
       border-radius: 999px;
       font-size: 0.84rem;
       font-weight: 600;
+      box-shadow: var(--shadow);
       z-index: 200;
       opacity: 0;
       transform: translateY(10px);
@@ -439,14 +494,28 @@
     footer { text-align: center; color: var(--subtle); font-size: 0.78rem; margin-top: 1.5rem; }
   </style>
 </head>
-<body>
+<body data-theme="obsidian">
   <div class="top-bar">
     <div class="brand">
       <img src="icon.svg" alt="Nio Air Copilot" class="brand-logo" />
       <span class="brand-title">Nio Air Copilot</span>
     </div>
     <div class="top-actions">
-      <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">हिंदी / EN</button>
+      <select class="ctrl-select" id="themeSelect" onchange="changeTheme(this.value)" aria-label="Select Theme">
+        <option value="obsidian">🌙 Obsidian Dark</option>
+        <option value="eco">🌿 Forest Eco</option>
+        <option value="daylight">☀️ Daylight Clean</option>
+      </select>
+      <select class="ctrl-select" id="langSelect" onchange="changeLanguage(this.value)" aria-label="Select Language">
+        <option value="en">🌐 English</option>
+        <option value="hi">🌐 हिंदी (Hindi)</option>
+        <option value="mr">🌐 मराठी (Marathi)</option>
+        <option value="gu">🌐 ગુજરાતી (Gujarati)</option>
+        <option value="bn">🌐 বাংলা (Bengali)</option>
+        <option value="ta">🌐 தமிழ் (Tamil)</option>
+        <option value="es">🌐 Español (Spanish)</option>
+        <option value="fr">🌐 Français (French)</option>
+      </select>
       <div class="points-chip">
         ★ <span id="userPoints">0</span> pts · <span id="userRank">Tier 1 · Raw Wood</span>
       </div>
@@ -514,17 +583,17 @@
     <section class="m-card">
       <div class="card-title-row">
         <span class="card-title" data-i18n="hourlyTitle">Hourly Air Quality & 24-Hour Dispersion Curve</span>
-        <span style="font-size:0.75rem;color:var(--accent);">Blue highlight = 1–4 PM Safe Window</span>
+        <span style="font-size:0.75rem;color:var(--accent);" data-i18n="safeWindowNote">Accent highlight = 1–4 PM Safe Window</span>
       </div>
       <div class="hourly-strip" id="hourlyStrip"></div>
       <div class="canvas-wrap"><canvas id="aqiChart"></canvas></div>
     </section>
 
     <section class="metrics-grid">
-      <div class="metric-tile"><span class="metric-lbl">24H PEAK SMOG</span><span class="metric-val" id="indPeak" style="color:var(--red);">--</span></div>
-      <div class="metric-tile"><span class="metric-lbl">BEST VENTILATION DIP</span><span class="metric-val" id="indLow" style="color:var(--green);">--</span></div>
-      <div class="metric-tile"><span class="metric-lbl">24H MEAN AQI</span><span class="metric-val" id="indAvg" style="color:var(--accent);">--</span></div>
-      <div class="metric-tile"><span class="metric-lbl">WHO LIMIT RATIO</span><span class="metric-val" id="indWho" style="color:var(--yellow);">--</span></div>
+      <div class="metric-tile"><span class="metric-lbl" data-i18n="peakLbl">24H PEAK SMOG</span><span class="metric-val" id="indPeak" style="color:var(--red);">--</span></div>
+      <div class="metric-tile"><span class="metric-lbl" data-i18n="lowLbl">BEST VENTILATION DIP</span><span class="metric-val" id="indLow" style="color:var(--green);">--</span></div>
+      <div class="metric-tile"><span class="metric-lbl" data-i18n="meanLbl">24H MEAN AQI</span><span class="metric-val" id="indAvg" style="color:var(--accent);">--</span></div>
+      <div class="metric-tile"><span class="metric-lbl" data-i18n="whoLbl">WHO LIMIT RATIO</span><span class="metric-val" id="indWho" style="color:var(--yellow);">--</span></div>
     </section>
 
     <nav class="nav-pills" role="tablist">
@@ -536,20 +605,20 @@
       <button class="nav-pill" onclick="switchTab('shelter', this)" data-i18n="tabShelter">6. Shelter & SOS</button>
     </nav>
 
-    <!-- TAB 1: Indoor Air & Timer -->
+    <!-- TAB 1 -->
     <section id="tab-iaq" class="grid-2">
       <div class="m-card">
         <div class="card-title-row">
-          <span class="card-title">Safe Ventilation Window (1–4 PM)</span>
+          <span class="card-title" data-i18n="ventTitle">Safe Ventilation Window (1–4 PM)</span>
           <span class="sub-badge" id="windowStatus" style="padding:0.25rem 0.65rem;">Checking...</span>
         </div>
-        <p style="font-size:0.85rem;color:var(--muted);">
+        <p style="font-size:0.85rem;color:var(--muted);" data-i18n="ventDesc">
           Cross-ventilate briefly only during peak afternoon solar dispersion (1:00 PM – 4:00 PM) when ground-level smog lifts.
         </p>
         <div class="timer-display">
           <div style="font-size:0.76rem;color:var(--subtle);" id="timerLabel">Next Safe Window Opens In</div>
           <div class="timer-digits" id="ventTimer">--:--:--</div>
-          <button class="pill-btn primary" onclick="startFlushTimer()">Start 15-Min Rapid Air Flush</button>
+          <button class="pill-btn primary" onclick="startFlushTimer()" data-i18n="flushBtn">Start 15-Min Rapid Air Flush</button>
         </div>
         <div id="flushBar" class="hidden" style="background:rgba(56,189,248,0.12);padding:0.65rem;border-radius:14px;text-align:center;font-size:0.84rem;">
           Active Flush: <strong id="flushClock">15:00</strong> — Seal windows when timer finishes
@@ -558,7 +627,7 @@
 
       <div class="m-card">
         <div class="card-title-row">
-          <span class="card-title">Zero-Cost IAQ Protocol</span>
+          <span class="card-title" data-i18n="iaqTitle">Zero-Cost IAQ Protocol</span>
           <span style="font-size:0.76rem;color:var(--green);">+5 to +20 pts</span>
         </div>
         <div class="checklist">
@@ -578,7 +647,7 @@
       </div>
     </section>
 
-    <!-- TAB 2: Daily & Weekly Bio-Purifier Plants & Native Trees -->
+    <!-- TAB 2 -->
     <section id="tab-nature" class="grid-2 hidden">
       <div class="m-card">
         <div class="card-title-row">
@@ -652,7 +721,7 @@
         </div>
 
         <div class="visual-card">
-          <div class="botanical-art" style="background:rgba(56,189,248,0.1);border-color:rgba(56,189,248,0.3);">
+          <div class="botanical-art" style="background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.3);">
             <svg width="48" height="48" viewBox="0 0 64 64">
               <rect x="29" y="36" width="6" height="20" rx="2" fill="#92400e"/>
               <circle cx="32" cy="24" r="16" fill="#22c55e"/>
@@ -672,7 +741,7 @@
         </div>
 
         <div class="visual-card">
-          <div class="botanical-art" style="background:rgba(56,189,248,0.1);border-color:rgba(56,189,248,0.3);">
+          <div class="botanical-art" style="background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.3);">
             <svg width="48" height="48" viewBox="0 0 64 64">
               <rect x="27" y="34" width="10" height="22" rx="2" fill="#78350f"/>
               <path d="M22 36 L18 54 M42 36 L46 54" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>
@@ -692,7 +761,7 @@
         </div>
 
         <div class="visual-card">
-          <div class="botanical-art" style="background:rgba(56,189,248,0.1);border-color:rgba(56,189,248,0.3);">
+          <div class="botanical-art" style="background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.3);">
             <svg width="48" height="48" viewBox="0 0 64 64">
               <rect x="30" y="40" width="4" height="16" fill="#92400e"/>
               <polygon points="32,8 20,42 44,42" fill="#22c55e"/>
@@ -712,7 +781,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: Certified Respiratory Home Remedies -->
+    <!-- TAB 3 -->
     <section id="tab-remedy" class="grid-2 hidden">
       <div class="m-card">
         <div class="card-title-row">
@@ -721,7 +790,7 @@
         </div>
 
         <div class="visual-card">
-          <div class="botanical-art" style="background:rgba(250,204,21,0.1);border-color:rgba(250,204,21,0.3);">
+          <div class="botanical-art" style="background:rgba(250,204,21,0.12);border-color:rgba(250,204,21,0.3);">
             <svg width="46" height="46" viewBox="0 0 64 64">
               <path d="M16 28 H48 V40 C48 48, 40 54, 32 54 C24 54, 16 48, 16 40 Z" fill="#f59e0b"/>
               <path d="M24 20 C24 14, 28 14, 28 20 M32 18 C32 12, 36 12, 36 18 M40 20 C40 14, 44 14, 44 20" stroke="#fde047" stroke-width="2.5" stroke-linecap="round" fill="none"/>
@@ -739,7 +808,7 @@
         </div>
 
         <div class="visual-card">
-          <div class="botanical-art" style="background:rgba(250,204,21,0.1);border-color:rgba(250,204,21,0.3);">
+          <div class="botanical-art" style="background:rgba(250,204,21,0.12);border-color:rgba(250,204,21,0.3);">
             <svg width="46" height="46" viewBox="0 0 64 64">
               <rect x="18" y="24" width="28" height="8" rx="4" transform="rotate(-25 32 28)" fill="#d97706"/>
               <rect x="18" y="34" width="28" height="8" rx="4" transform="rotate(20 32 38)" fill="#b45309"/>
@@ -781,7 +850,7 @@
         </div>
 
         <div class="visual-card">
-          <div class="botanical-art" style="background:rgba(56,189,248,0.1);border-color:rgba(56,189,248,0.3);">
+          <div class="botanical-art" style="background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.3);">
             <svg width="46" height="46" viewBox="0 0 64 64">
               <path d="M14 34 H50 L45 50 H19 Z" fill="#38bdf8"/>
               <path d="M22 26 Q25 18 22 12 M32 24 Q35 16 32 10 M42 26 Q45 18 42 12" stroke="#bae6fd" stroke-width="2.5" stroke-linecap="round" fill="none"/>
@@ -798,7 +867,7 @@
         </div>
 
         <div class="visual-card">
-          <div class="botanical-art" style="background:rgba(56,189,248,0.1);border-color:rgba(56,189,248,0.3);">
+          <div class="botanical-art" style="background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.3);">
             <svg width="46" height="46" viewBox="0 0 64 64">
               <path d="M32 12 C22 28, 18 36, 18 42 A14 14 0 0 0 46 42 C46 36, 42 28, 32 12 Z" fill="#7dd3fc"/>
             </svg>
@@ -814,7 +883,7 @@
         </div>
 
         <div class="visual-card">
-          <div class="botanical-art" style="background:rgba(250,204,21,0.1);border-color:rgba(250,204,21,0.3);">
+          <div class="botanical-art" style="background:rgba(250,204,21,0.12);border-color:rgba(250,204,21,0.3);">
             <svg width="46" height="46" viewBox="0 0 64 64">
               <circle cx="32" cy="36" r="14" fill="#eab308"/>
               <path d="M32 14 L26 26 H38 Z" fill="#fef08a"/>
@@ -830,14 +899,14 @@
           </div>
         </div>
 
-        <div class="info-tile" style="border-color:rgba(248,113,113,0.35);">
-          <strong style="color:#fca5a5;">⚕️ Medical Safety Note</strong>
+        <div class="info-tile" style="border-color:rgba(248,113,113,0.4);">
+          <strong style="color:var(--red);">⚕️ Medical Safety Note</strong>
           <span style="font-size:0.82rem;color:var(--muted);">Traditional wellness remedies support comfort during mild smog irritation and do not replace prescribed inhalers or emergency medical care. Consult a doctor promptly for wheezing, chest tightness, or persistent breathlessness.</span>
         </div>
       </div>
     </section>
 
-    <!-- TAB 4: Timeframe Rewards (0-5 to 1,00,00,000), 9-Type Material Badges & Community Wall -->
+    <!-- TAB 4 -->
     <section id="tab-community" class="grid-2 hidden">
       <div class="m-card">
         <span class="card-title">⏱️ Timeframe Reward Milestones (0–5 to 1,00,00,000)</span>
@@ -887,7 +956,7 @@
       </div>
     </section>
 
-    <!-- TAB 5: Society Group-Buy -->
+    <!-- TAB 5 -->
     <section id="tab-bulk" class="grid-2 hidden">
       <div class="m-card">
         <span class="card-title">Society & RWA Bulk-Buy Calculator</span>
@@ -926,7 +995,7 @@
       </div>
     </section>
 
-    <!-- TAB 6: Shelter & SOS -->
+    <!-- TAB 6 -->
     <section id="tab-shelter" class="grid-2 hidden">
       <div class="m-card">
         <span class="card-title">Clean-Air Night Shelter Locator</span>
@@ -959,18 +1028,19 @@
     </section>
   </main>
 
-  <button class="copilot-fab" onclick="toggleCopilot()">💬 Ask Nio Copilot</button>
+  <button class="copilot-fab" onclick="toggleCopilot()" data-i18n="copilotFab">💬 Ask Nio Copilot</button>
   <div class="copilot-drawer hidden" id="copilotDrawer">
     <div style="display:flex;justify-content:space-between;align-items:center;">
       <strong>🤖 Nio Air Copilot (Offline AQI Advisor)</strong>
       <button class="chip" onclick="toggleCopilot()">✕</button>
     </div>
     <div class="chat-log" id="chatLog">
-      <div class="chat-msg">Hi! Ask me about outdoor safety, seniors, GRAP rules, or how to reach Tier 1 Wooden Badge (500 pts) up to Diamond (1,00,00,000 pts).</div>
+      <div class="chat-msg">Hi! Ask me about 24h peak smog, best ventilation dip, weather/wind, seniors, bedroom plants, remedies, or Wood-to-Diamond badges.</div>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
+      <button class="chip" onclick="askPreset('24h peak smog')">Peak smog?</button>
+      <button class="chip" onclick="askPreset('Best ventilation dip')">Best ventilation?</button>
       <button class="chip" onclick="askPreset('Can seniors walk outside?')">Seniors walk?</button>
-      <button class="chip" onclick="askPreset('Best plants for bedroom?')">Bedroom plants?</button>
       <button class="chip" onclick="askPreset('How do Wood to Diamond badges work?')">Badge tiers?</button>
     </div>
     <div style="display:flex;gap:0.4rem;">
@@ -993,7 +1063,8 @@
       lastLiveAQI: null
     };
 
-    let currentLang = 'en';
+    let currentLang = localStorage.getItem('nio_air_lang') || 'en';
+    let currentTheme = localStorage.getItem('nio_air_theme') || 'obsidian';
     let currentRankScope = 'local';
     let currentPeriod = 'day';
     let currentMaterialIdx = 0;
@@ -1168,6 +1239,16 @@
         myLoc: '📍 My Location',
         checkBtn: 'Check',
         hourlyTitle: 'Hourly Air Quality & 24-Hour Dispersion Curve',
+        safeWindowNote: 'Accent highlight = 1–4 PM Safe Window',
+        peakLbl: '24H PEAK SMOG',
+        lowLbl: 'BEST VENTILATION DIP',
+        meanLbl: '24H MEAN AQI',
+        whoLbl: 'WHO LIMIT RATIO',
+        ventTitle: 'Safe Ventilation Window (1–4 PM)',
+        ventDesc: 'Cross-ventilate briefly only during peak afternoon solar dispersion (1:00 PM – 4:00 PM) when ground-level smog lifts.',
+        flushBtn: 'Start 15-Min Rapid Air Flush',
+        iaqTitle: 'Zero-Cost IAQ Protocol',
+        copilotFab: '💬 Ask Nio Copilot',
         tabIaq: '1. Indoor Air & Timer',
         tabNature: '2. Daily Plants & Trees',
         tabRemedy: '3. Certified Remedies',
@@ -1179,22 +1260,176 @@
         myLoc: '📍 मेरी लोकेशन',
         checkBtn: 'जाँचें',
         hourlyTitle: 'प्रति घंटा वायु गुणवत्ता और 24-घंटे का ग्राफ',
+        safeWindowNote: 'हाइलाइट = 1–4 PM सुरक्षित वेंटिलेशन समय',
+        peakLbl: '24 घंटे का अधिकतम स्मॉग',
+        lowLbl: 'सर्वोत्तम वेंटिलेशन समय',
+        meanLbl: '24 घंटे का औसत AQI',
+        whoLbl: 'WHO सीमा अनुपात',
+        ventTitle: 'सुरक्षित वेंटिलेशन समय (1–4 PM)',
+        ventDesc: 'दोपहर की धूप में जब स्मॉग कम हो, तभी 1:00 PM से 4:00 PM के बीच थोड़ी देर क्रॉस-वेंटिलेशन करें।',
+        flushBtn: '15-मिनट रैपिड एयर फ्लश शुरू करें',
+        iaqTitle: 'शून्य-लागत इनडोर एयर प्रोटोकॉल',
+        copilotFab: '💬 नियो कोपायलट से पूछें',
         tabIaq: '1. घर की हवा और टाइमर',
         tabNature: '2. दैनिक पौधे और वृक्ष',
         tabRemedy: '3. प्रमाणित घरेलू उपचार',
         tabComm: '4. पुरस्कार, 72 बैज और रैंकिंग',
         tabBulk: '5. सोसाइटी समूह खरीद',
         tabShelter: '6. रैन बसेरा और SOS'
+      },
+      mr: {
+        myLoc: '📍 माझे स्थान',
+        checkBtn: 'तपासा',
+        hourlyTitle: 'तासानुसार हवा गुणवत्ता आणि 24-तासांचा आलेख',
+        safeWindowNote: 'हायलाइट = 1–4 PM सुरक्षित वायुवीजन वेळ',
+        peakLbl: '24 तासातील कमाल धुरके',
+        lowLbl: 'सर्वोत्तम वायुवीजन वेळ',
+        meanLbl: '24 तासांची सरासरी AQI',
+        whoLbl: 'WHO मर्यादा गुणोत्तर',
+        ventTitle: 'सुरक्षित वायुवीजन वेळ (1–4 PM)',
+        ventDesc: 'दुपारी 1:00 ते 4:00 दरम्यान धुरके कमी असतानाच थोडा वेळ खिडक्या उघड्या ठेवा.',
+        flushBtn: '15-मिनिटे रॅपिड एअर फ्लश सुरू करा',
+        iaqTitle: 'शून्य-खर्च घरातील हवा प्रोटोकॉल',
+        copilotFab: '💬 निओ कोपायलटला विचारा',
+        tabIaq: '1. घरातील हवा आणि टाइमर',
+        tabNature: '2. दैनिक रोपे आणि झाडे',
+        tabRemedy: '3. प्रमाणित घरगुती उपाय',
+        tabComm: '4. बक्षिसे, 72 बॅज आणि रँक',
+        tabBulk: '5. सोसायटी समूह खरेदी',
+        tabShelter: '6. निवारा आणि SOS'
+      },
+      gu: {
+        myLoc: '📍 મારું સ્થાન',
+        checkBtn: 'તપાસો',
+        hourlyTitle: 'કલાકદીઠ હવાની ગુણવત્તા અને 24-કલાકનો ગ્રાફ',
+        safeWindowNote: 'હાઇલાઇટ = 1–4 PM સલામત વેન્ટિલેશન સમય',
+        peakLbl: '24 કલાકનો મહત્તમ ધુમ્મસ',
+        lowLbl: 'શ્રેષ્ઠ વેન્ટિલેશન સમય',
+        meanLbl: '24 કલાકનો સરેરાશ AQI',
+        whoLbl: 'WHO મર્યાદા ગુણોત્તર',
+        ventTitle: 'સલામત વેન્ટિલેશન સમય (1–4 PM)',
+        ventDesc: 'બપોરે 1:00 થી 4:00 વચ્ચે જ્યારે પ્રદૂષણ ઓછું હોય ત્યારે જ થોડા સમય માટે હવાની અવરજવર રાખો.',
+        flushBtn: '15-મિનિટ રેપિડ એર ફ્લશ શરૂ કરો',
+        iaqTitle: 'શૂન્ય-ખર્ચ ઇન્ડોર એર પ્રોટોકોલ',
+        copilotFab: '💬 નિઓ કોપાયલોટને પૂછો',
+        tabIaq: '1. ઘરની હવા અને ટાઈમર',
+        tabNature: '2. દૈનિક છોડ અને વૃક્ષો',
+        tabRemedy: '3. પ્રમાણિત ઘરેલુ ઉપચાર',
+        tabComm: '4. પુરસ્કારો, 72 બેજ અને રેન્ક',
+        tabBulk: '5. સોસાયટી જૂથ ખરીદી',
+        tabShelter: '6. આશ્રયસ્થાન અને SOS'
+      },
+      bn: {
+        myLoc: '📍 আমার অবস্থান',
+        checkBtn: 'যাচাই করুন',
+        hourlyTitle: 'প্রতি ঘণ্টার বায়ুর মান এবং ২৪-ঘণ্টার গ্রাফ',
+        safeWindowNote: 'হাইলাইট = 1–4 PM নিরাপদ বায়ুচলাচল সময়',
+        peakLbl: '২৪ ঘণ্টার সর্বোচ্চ ধোঁয়াশা',
+        lowLbl: 'সেরা বায়ুচলাচলের সময়',
+        meanLbl: '২৪ ঘণ্টার গড় AQI',
+        whoLbl: 'WHO সীমা অনুপাত',
+        ventTitle: 'নিরাপদ বায়ুচলাচল সময় (1–4 PM)',
+        ventDesc: 'দুপুর ১টা থেকে ৪টার মধ্যে দূষণ কম থাকলে স্বল্প সময়ের জন্য জানালা খুলে বায়ু চলাচল করুন।',
+        flushBtn: '১৫-মিনিট র‍্যাপিড এয়ার ফ্লাশ শুরু করুন',
+        iaqTitle: 'শূন্য-খরচ ইনডোর এয়ার প্রোটোকল',
+        copilotFab: '💬 নিও কোপাইলটকে জিজ্ঞাসা করুন',
+        tabIaq: '1. ঘরের বাতাস ও টাইমার',
+        tabNature: '2. দৈনিক গাছপালা ও বৃক্ষ',
+        tabRemedy: '3. ঘরোয়া প্রতিকার',
+        tabComm: '4. পুরস্কার, ৭২ ব্যাজ ও র‍্যাঙ্ক',
+        tabBulk: '5. সোসাইটি গ্রুপ-বাই',
+        tabShelter: '6. আশ্রয়কেন্দ্র ও SOS'
+      },
+      ta: {
+        myLoc: '📍 எனது இடம்',
+        checkBtn: 'சரிபார்',
+        hourlyTitle: 'மணிநேர காற்றின் தரம் & 24-மணிநேர வரைபடம்',
+        safeWindowNote: 'ஹைலைட் = 1–4 PM பாதுகாப்பான காற்றோட்ட நேரம்',
+        peakLbl: '24 மணிநேர உச்ச மாசு',
+        lowLbl: 'சிறந்த காற்றோட்ட நேரம்',
+        meanLbl: '24 மணிநேர சராசரி AQI',
+        whoLbl: 'WHO வரம்பு விகிதம்',
+        ventTitle: 'பாதுகாப்பான காற்றோட்ட நேரம் (1–4 PM)',
+        ventDesc: 'பிற்பகல் 1:00 முதல் 4:00 மணி வரை காற்று மாசு குறையும் போது மட்டும் சிறிது நேரம் காற்றோட்டம் செய்யவும்.',
+        flushBtn: '15-நிமிட ரேபிட் ஏர் ஃப்ளஷ் தொடங்கு',
+        iaqTitle: 'பூஜ்ஜிய செலவு உட்புற காற்று நெறிமுறை',
+        copilotFab: '💬 நியோ கோபைலட்டிடம் கேள்',
+        tabIaq: '1. உட்புற காற்று & டைமர்',
+        tabNature: '2. தினசரி செடிகள் & மரங்கள்',
+        tabRemedy: '3. வீட்டு வைத்தியம்',
+        tabComm: '4. வெகுமதிகள் & 72 பேட்ஜ்கள்',
+        tabBulk: '5. குழு கொள்முதல்',
+        tabShelter: '6. தங்குமிடம் & SOS'
+      },
+      es: {
+        myLoc: '📍 Mi ubicación',
+        checkBtn: 'Verificar',
+        hourlyTitle: 'Calidad del aire por hora y dispersión en 24h',
+        safeWindowNote: 'Resaltado = Ventana segura 1–4 PM',
+        peakLbl: 'PICO DE SMOG 24H',
+        lowLbl: 'MEJOR VENTILACIÓN',
+        meanLbl: 'AQI PROMEDIO 24H',
+        whoLbl: 'RATIO LÍMITE OMS',
+        ventTitle: 'Ventana segura de ventilación (1–4 PM)',
+        ventDesc: 'Ventila brevemente entre las 13:00 y las 16:00 cuando mejora la dispersión atmosférica.',
+        flushBtn: 'Iniciar purga rápida de 15 min',
+        iaqTitle: 'Protocolo de aire interior sin costo',
+        copilotFab: '💬 Preguntar a Nio Copilot',
+        tabIaq: '1. Aire interior y reloj',
+        tabNature: '2. Plantas y árboles',
+        tabRemedy: '3. Remedios respiratorios',
+        tabComm: '4. Recompensas, 72 insignias y ranking',
+        tabBulk: '5. Compra grupal',
+        tabShelter: '6. Refugio y SOS'
+      },
+      fr: {
+        myLoc: '📍 Ma position',
+        checkBtn: 'Vérifier',
+        hourlyTitle: 'Qualité de l’air horaire et dispersion sur 24h',
+        safeWindowNote: 'Surbrillance = Créneau sûr 13h–16h',
+        peakLbl: 'PIC DE SMOG 24H',
+        lowLbl: 'MEILLEURE AÉRATION',
+        meanLbl: 'AQI MOYEN 24H',
+        whoLbl: 'RATIO SEUIL OMS',
+        ventTitle: 'Créneau d’aération sûr (13h–16h)',
+        ventDesc: 'Aérez brièvement entre 13h et 16h lorsque la dispersion atmosphérique est plus favorable.',
+        flushBtn: 'Lancer une purge d’air de 15 min',
+        iaqTitle: 'Protocole air intérieur zéro coût',
+        copilotFab: '💬 Demander à Nio Copilot',
+        tabIaq: '1. Air intérieur et minuteur',
+        tabNature: '2. Plantes et arbres',
+        tabRemedy: '3. Remèdes respiratoires',
+        tabComm: '4. Récompenses, 72 badges et classement',
+        tabBulk: '5. Achat groupé',
+        tabShelter: '6. Refuge et SOS'
       }
     };
 
-    function toggleLanguage() {
-      currentLang = currentLang === 'en' ? 'hi' : 'en';
+    const themeColors = {
+      obsidian: '#0b1120',
+      eco: '#091714',
+      daylight: '#f1f5f9'
+    };
+
+    function changeTheme(themeName) {
+      currentTheme = themeName;
+      document.body.setAttribute('data-theme', themeName);
+      localStorage.setItem('nio_air_theme', themeName);
+      const meta = document.getElementById('metaThemeColor');
+      if (meta && themeColors[themeName]) meta.setAttribute('content', themeColors[themeName]);
+      drawAQIChart();
+      showToast(`Theme switched to ${themeName.charAt(0).toUpperCase() + themeName.slice(1)}`);
+    }
+
+    function changeLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('nio_air_lang', lang);
+      const dict = i18n[lang] || i18n.en;
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
-        if (i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
+        if (dict[key]) el.textContent = dict[key];
       });
-      showToast(currentLang === 'hi' ? 'भाषा हिंदी में बदली गई' : 'Language switched to English');
+      showToast(`Language switched (${lang.toUpperCase()})`);
     }
 
     function saveState() {
@@ -1297,6 +1532,11 @@
       const plotW = W - padL - padR, plotH = H - padT - padB;
       ctx.clearRect(0, 0, W, H);
 
+      const isLight = currentTheme === 'daylight';
+      const gridColor = isLight ? 'rgba(15, 23, 42, 0.1)' : 'rgba(255, 255, 255, 0.08)';
+      const axisColor = isLight ? '#475569' : '#94a3b8';
+      const lineColor = isLight ? '#0284c7' : '#38bdf8';
+
       const maxScale = Math.max(450, ...currentHourlySeries);
       const yFor = (val) => padT + plotH - (val / maxScale) * plotH;
       const xFor = (idx) => padL + (idx / Math.max(1, currentHourlySeries.length - 1)) * plotW;
@@ -1304,23 +1544,23 @@
       const idx13 = currentLabels.findIndex(l => l.startsWith('13:'));
       const idx16 = currentLabels.findIndex(l => l.startsWith('16:'));
       if (idx13 !== -1 && idx16 !== -1 && idx16 > idx13) {
-        ctx.fillStyle = 'rgba(125, 211, 252, 0.12)';
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.14)';
         ctx.fillRect(xFor(idx13), padT, xFor(idx16) - xFor(idx13), plotH);
       }
 
       [100, 200, 300, 400].forEach(val => {
         if (val > maxScale) return;
         const y = yFor(val);
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+        ctx.strokeStyle = gridColor;
         ctx.setLineDash([4, 4]);
         ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
         ctx.setLineDash([]);
-        ctx.fillStyle = '#94a3b8'; ctx.font = '10px sans-serif'; ctx.fillText(val, 4, y + 3);
+        ctx.fillStyle = axisColor; ctx.font = '10px sans-serif'; ctx.fillText(val, 4, y + 3);
       });
 
       ctx.beginPath();
       ctx.lineWidth = 2.5;
-      ctx.strokeStyle = '#7dd3fc';
+      ctx.strokeStyle = lineColor;
       currentHourlySeries.forEach((v, i) => {
         const x = xFor(i), y = yFor(v);
         if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
@@ -1332,7 +1572,7 @@
         ctx.beginPath(); ctx.arc(x, y, 3.3, 0, Math.PI * 2);
         ctx.fillStyle = getAQIColor(v); ctx.fill();
         if (i % 4 === 0) {
-          ctx.fillStyle = '#94a3b8'; ctx.font = '10px sans-serif';
+          ctx.fillStyle = axisColor; ctx.font = '10px sans-serif';
           ctx.fillText(currentLabels[i], x - 12, H - 5);
         }
       });
@@ -1357,25 +1597,24 @@
 
       const badge = document.getElementById('grapBadge');
       const advice = document.getElementById('aqiAdvice');
-      const hero = document.getElementById('weatherHero');
       const emoji = document.getElementById('heroWeatherEmoji');
       const sky = document.getElementById('heroSkyLabel');
 
       let cfg;
       if (aqi <= 100) {
-        cfg = { label: 'Good · Standard Protocol', bg: '#4ade80', fg: '#052e16', grad: 'linear-gradient(145deg, #0d3b3e 0%, #112d42 50%, #131b2e 100%)', emoji: '☀️', sky: 'Clear & Breathable', advice: 'Air quality is good. Keep daily wet-mopping and indoor plant watering active.' };
+        cfg = { label: 'Good · Standard Protocol', bg: '#4ade80', fg: '#052e16', emoji: '☀️', sky: 'Clear & Breathable', advice: 'Air quality is good. Keep daily wet-mopping and indoor plant watering active.' };
       } else if (aqi <= 200) {
-        cfg = { label: 'GRAP Stage I · Moderate', bg: '#facc15', fg: '#422006', grad: 'linear-gradient(145deg, #3f3214 0%, #2b2623 50%, #131b2e 100%)', emoji: '⛅', sky: 'Light Urban Haze', advice: 'Keep windows closed during peak traffic; wet-mop floors once daily.' };
+        cfg = { label: 'GRAP Stage I · Moderate', bg: '#facc15', fg: '#422006', emoji: '⛅', sky: 'Light Urban Haze', advice: 'Keep windows closed during peak traffic; wet-mop floors once daily.' };
       } else if (aqi <= 300) {
-        cfg = { label: 'GRAP Stage II · Poor', bg: '#fb923c', fg: '#431407', grad: 'linear-gradient(145deg, #4a2515 0%, #311d24 50%, #131b2e 100%)', emoji: '🌥️', sky: 'Moderate Smog Layer', advice: 'Restrict outdoor exertion for seniors and children; sprinkle water on dusty lanes.' };
+        cfg = { label: 'GRAP Stage II · Poor', bg: '#fb923c', fg: '#431407', emoji: '🌥️', sky: 'Moderate Smog Layer', advice: 'Restrict outdoor exertion for seniors and children; sprinkle water on dusty lanes.' };
       } else if (aqi <= 400) {
-        cfg = { label: 'GRAP Stage III · Severe', bg: '#f87171', fg: '#450a0a', grad: 'linear-gradient(145deg, #451a24 0%, #2a1628 48%, #131b2e 100%)', emoji: '🌫️', sky: 'Dense Winter Smog', advice: 'Seal indoor gaps, wet-mop floors, and route unhoused citizens to night shelters.' };
+        cfg = { label: 'GRAP Stage III · Severe', bg: '#f87171', fg: '#450a0a', emoji: '🌫️', sky: 'Dense Winter Smog', advice: 'Seal indoor gaps, wet-mop floors, and route unhoused citizens to night shelters.' };
       } else {
-        cfg = { label: 'GRAP Stage IV · Emergency', bg: '#c084fc', fg: '#2e1065', grad: 'linear-gradient(145deg, #35184a 0%, #241536 48%, #131b2e 100%)', emoji: '⚠️', sky: 'Hazardous Inversion', advice: 'Strict indoor isolation; activate shared society clean-air lounges and SOS dispatch.' };
+        cfg = { label: 'GRAP Stage IV · Emergency', bg: '#c084fc', fg: '#2e1065', emoji: '⚠️', sky: 'Hazardous Inversion', advice: 'Strict indoor isolation; activate shared society clean-air lounges and SOS dispatch.' };
       }
 
       badge.textContent = cfg.label; badge.style.background = cfg.bg; badge.style.color = cfg.fg;
-      hero.style.background = cfg.grad; emoji.textContent = cfg.emoji; sky.textContent = cfg.sky; advice.textContent = cfg.advice;
+      emoji.textContent = cfg.emoji; sky.textContent = cfg.sky; advice.textContent = cfg.advice;
     }
 
     function applyManualPreset() {
@@ -1491,10 +1730,10 @@
 
       let diffMs = 0;
       if (now >= start && now < end) {
-        statusEl.textContent = 'SAFE WINDOW OPEN'; statusEl.style.color = '#86efac';
+        statusEl.textContent = 'SAFE WINDOW OPEN'; statusEl.style.color = 'var(--green)';
         labelEl.textContent = 'Safe Window Closes In'; diffMs = end - now;
       } else {
-        statusEl.textContent = 'KEEP SEALED'; statusEl.style.color = '#fca5a5';
+        statusEl.textContent = 'KEEP SEALED'; statusEl.style.color = 'var(--red)';
         labelEl.textContent = 'Next Safe Window (1:00 PM) In';
         if (now >= end) start.setDate(start.getDate() + 1);
         diffMs = start - now;
@@ -1561,7 +1800,7 @@
       feed.innerHTML = sessionMedia.map(item => `
         <div class="media-post">
           ${item.svg
-            ? `<div style="height:150px;background:linear-gradient(135deg,#064e3b,#0f172a);display:flex;align-items:center;justify-content:center;font-size:3rem;">🌳🌱</div>`
+            ? `<div style="height:150px;background:var(--surface-pill);display:flex;align-items:center;justify-content:center;font-size:3rem;">🌳🌱</div>`
             : item.type === 'video'
               ? `<video src="${item.url}" controls muted></video>`
               : `<img src="${item.url}" alt="Community Action" />`
@@ -1589,10 +1828,10 @@
         return `
           <div class="milestone-row ${done ? 'reached' : ''}">
             <div>
-              <strong style="color:${done ? '#86efac' : 'var(--accent)'};">${r.range}</strong>
+              <strong style="color:${done ? 'var(--green)' : 'var(--accent)'};">${r.range}</strong>
               <div style="color:var(--muted);font-size:0.76rem;">${r.label}</div>
             </div>
-            <span style="font-weight:700;color:${done ? '#4ade80' : 'var(--subtle)'};">${done ? 'UNLOCKED ✓' : 'IN PROGRESS'}</span>
+            <span style="font-weight:700;color:${done ? 'var(--green)' : 'var(--subtle)'};">${done ? 'UNLOCKED ✓' : 'IN PROGRESS'}</span>
           </div>
         `;
       }).join('');
@@ -1614,7 +1853,7 @@
           <div class="sub-badge ${unlocked ? 'unlocked' : ''}">
             <span>${cat.icon} <strong>${t.tier}</strong></span>
             <span>${t.name}</span>
-            <span style="font-size:0.7rem;color:${unlocked ? '#fde047' : 'var(--subtle)'};">${t.pts.toLocaleString('en-IN')} pts</span>
+            <span style="font-size:0.7rem;color:${unlocked ? 'var(--yellow)' : 'var(--subtle)'};">${t.pts.toLocaleString('en-IN')} pts</span>
           </div>
         `;
       }).join('');
@@ -1674,7 +1913,7 @@
 
       const list = boards[currentRankScope].sort((a, b) => b.pts - a.pts);
       document.getElementById('leaderboardBox').innerHTML = list.map((s, i) => `
-        <div style="display:flex;justify-content:space-between;font-size:0.84rem;${s.isUser ? 'color:#86efac;font-weight:700;' : 'color:var(--muted);'}">
+        <div style="display:flex;justify-content:space-between;font-size:0.84rem;${s.isUser ? 'color:var(--green);font-weight:700;' : 'color:var(--muted);'}">
           <span>#${i + 1} ${s.name}</span>
           <span>${s.pts.toLocaleString('en-IN')} pts</span>
         </div>
@@ -1719,6 +1958,107 @@
       sendChat();
     }
 
+    function localizeReply(topic, data) {
+      const { city, peak, low, avg, who, wind, temp, hum, pts } = data;
+      const packs = {
+        en: {
+          peak: `For ${city}, the 24-hour peak smog is ${peak}, with a 24-hour mean of ${avg} (${who} of WHO safe limits). Avoid outdoor workouts around that peak hour.`,
+          vent: `The cleanest dispersion dip today is ${low}. Open cross-windows only during the 1:00 PM – 4:00 PM safe window, then seal doors with a damp towel.`,
+          weather: `Current weather for ${city}: ${temp}, ${hum}, and ${wind}. Low wind speeds trap PM2.5 near ground level.`,
+          senior: currentAQI > 200
+            ? `At ${currentAQI} AQI in ${city}, seniors and children should skip outdoor walks and wear an N95/FFP2 mask if stepping outside.`
+            : `At ${currentAQI} AQI in ${city}, air is mild enough for a gentle 20–30 minute afternoon walk between 1:00 PM and 4:00 PM.`,
+          plant: `For bedrooms, keep Snake Plant (releases O₂ at night), Areca Palm, and Peace Lily. Outdoors, plant Peepal, Neem, Banyan, Arjun, and Ashoka (see Tab 2).`,
+          remedy: `Try warm Tulsi-Ginger-Black Pepper Kadha, Mulethi tea, or 5-minute Ajwain-Mint steam inhalation (Tab 3). Seek medical care if you feel wheezing or chest tightness.`,
+          badge: `You currently have ${pts} pts. Milestones run from 0–5 pts daily up to 1,00,00,000 pts across 8 categories (Wood, Iron, Steel, Bronze, Silver, Gold, Platinum, Diamond)—starting with Tier 1 Raw Wood (500 pts) and Tier 2 White Wood (1,500 pts).`,
+          grap: `Current AQI is ${currentAQI}: 101–200 triggers GRAP I, 201–300 GRAP II, 301–400 GRAP III (construction/demolition curbs), and 401+ GRAP IV emergency measures.`,
+          default: `${city} is at ${currentAQI} AQI (Peak: ${peak}, Best Dip: ${low}). Ask about "24h peak smog", "best ventilation", "weather", "plants", "remedies", or "badge tiers".`
+        },
+        hi: {
+          peak: `${city} में 24 घंटे का अधिकतम स्मॉग ${peak} है और औसत ${avg} (WHO सीमा का ${who}) है।`,
+          vent: `आज सबसे कम प्रदूषण ${low} पर है। 1:00 PM – 4:00 PM के बीच ही खिड़कियाँ खोलें।`,
+          weather: `${city} का मौसम: ${temp}, ${hum}, और ${wind}। धीमी हवा से धूल नीचे रुकती है।`,
+          senior: currentAQI > 200
+            ? `AQI ${currentAQI} पर बुजुर्गों और बच्चों को बाहर टहलने से बचना चाहिए और N95 मास्क लगाना चाहिए।`
+            : `AQI ${currentAQI} सामान्य है; 1:00 PM से 4:00 PM के बीच हल्की सैर की जा सकती है।`,
+          plant: `कमरे के लिए स्नेक प्लांट, अरेका पाम और पीस लिली अच्छे हैं; बाहर पीपल, नीम, बरगद, अर्जुन और अशोक लगाएँ।`,
+          remedy: `तुलसी-अदरक-काली मिर्च काढ़ा, मुलेठी चाय या अजवाइन-पुदीना भाप लें (टैब 3)। साँस फूलने पर डॉक्टर से संपर्क करें।`,
+          badge: `आपके पास अभी ${pts} अंक हैं। 0–5 से 1,00,00,000 अंकों तक 8 श्रेणियों (वुड, आयरन, स्टील, ब्रॉन्ज़, सिल्वर, गोल्ड, प्लैटिनम, डायमंड) व 9 उप-स्तरों में बैज मिलते हैं (टैयर 1 रॉ वुड = 500 अंक)।`,
+          grap: `वर्तमान AQI ${currentAQI} है। 301–400 पर GRAP III और 401+ पर GRAP IV के सख्त नियम लागू होते हैं।`,
+          default: `${city} का AQI ${currentAQI} है (अधिकतम: ${peak}, सबसे कम: ${low})। आप अधिकतम स्मॉग, वेंटिलेशन, मौसम, पौधे, उपचार या बैज के बारे में पूछ सकते हैं।`
+        },
+        mr: {
+          peak: `${city} मध्ये 24 तासातील कमाल धुरके ${peak} असून सरासरी ${avg} (${who}) आहे.`,
+          vent: `आज सर्वात कमी प्रदूषण ${low} वेळी आहे. दुपारी 1 ते 4 दरम्यानच वायुवीजन करा.`,
+          weather: `${city} हवामान: ${temp}, ${hum}, आणि ${wind}.`,
+          senior: `सध्याचा AQI ${currentAQI} आहे; ज्येष्ठांनी व लहान मुलांनी धुरक्याच्या वेळी बाहेर जाणे टाळावे.`,
+          plant: `घरासाठी स्नेक प्लांट, अरेका पाम व पीस लिली आणि बाहेर पिंपळ, कडुलिंब, वड व अर्जुन लावा.`,
+          remedy: `तुळशी-आले-काळी मिरी काढा किंवा ओवा-पुदिना वाफ घ्या (टॅब 3). त्रास वाढल्यास डॉक्टरांचा सल्ला घ्या.`,
+          badge: `तुमचे सध्या ${pts} गुण आहेत. 0–5 ते 1,00,00,000 गुणांपर्यंत 8 श्रेणी व 9 उप-टप्पे आहेत (टियर 1 रॉ वुड = 500 गुण).`,
+          grap: `सध्याचा AQI ${currentAQI} आहे (GRAP टप्पे 101 पासून सुरू होतात).`,
+          default: `${city} AQI: ${currentAQI} (कमाल: ${peak}, किमान: ${low}). धुरके, वायुवीजन, रोपे, उपाय किंवा बॅजबद्दल विचारा.`
+        },
+        gu: {
+          peak: `${city} માં 24 કલાકનો મહત્તમ ધુમ્મસ ${peak} અને સરેરાશ ${avg} (${who}) છે.`,
+          vent: `આજે શ્રેષ્ઠ ઘટાડો ${low} સમયે છે. બપોરે 1 થી 4 વચ્ચે હવાની અવરજવર રાખો.`,
+          weather: `${city} હવામાન: ${temp}, ${hum}, અને ${wind}.`,
+          senior: `હાલ AQI ${currentAQI} છે; વડીલો અને બાળકોએ પ્રદૂષણમાં બહાર જવાનું ટાળવું.`,
+          plant: `ઘર માટે સ્નેક પ્લાન્ટ, એરેકા પામ અને પીસ લિલી; બહાર પીપળો, લીમડો અને વડ વાવો.`,
+          remedy: `તુલસી-આદુ-મરીનો ઉકાળો અથવા અજમો-ફુદીનાની વરાળ લો (ટેબ 3). શ્વાસમાં તકલીફ હોય તો ડોક્ટરને મળો.`,
+          badge: `તમારા હાલ ${pts} પોઈન્ટ્સ છે. 0–5 થી 1,00,00,000 સુધી 8 કેટેગરી અને 9 સબ-ટાયર છે (ટાયર 1 રો વુડ = 500 પોઈન્ટ્સ).`,
+          grap: `હાલનો AQI ${currentAQI} છે.`,
+          default: `${city} AQI: ${currentAQI} (મહત્તમ: ${peak}, શ્રેષ્ઠ સમય: ${low}).`
+        },
+        bn: {
+          peak: `${city}-এ ২৪ ঘণ্টার সর্বোচ্চ ধোঁয়াশা ${peak} এবং গড় ${avg} (${who})।`,
+          vent: `আজ সেরা সময় ${low}। দুপুর ১টা থেকে ৪টার মধ্যে জানালা খুলে বায়ু চলাচল করুন।`,
+          weather: `${city} আবহাওয়া: ${temp}, ${hum}, এবং ${wind}।`,
+          senior: `বর্তমান AQI ${currentAQI}। বয়স্ক ও শিশুদের ধোঁয়াশায় বাইরে না যাওয়াই ভালো।`,
+          plant: `ঘরে স্নেক প্ল্যান্ট, এরিকা পাম ও পিস লিলি এবং বাইরে বট, নিম ও অশ্বত্থ গাছ লাগান।`,
+          remedy: `তুলসী-আদা-গোলমরিচের কাঢ়া বা জোয়ান-পুদিনার ভাপ নিন (ট্যাব ৩)। শ্বাসকষ্টে চিকিৎসকের পরামর্শ নিন।`,
+          badge: `আপনার বর্তমান পয়েন্ট ${pts}। ০–৫ থেকে ১,০০,০০,০০০ পয়েন্ট পর্যন্ত ৮টি বিভাগ ও ৯টি উপ-স্তর রয়েছে।`,
+          grap: `বর্তমান AQI ${currentAQI}।`,
+          default: `${city} AQI: ${currentAQI} (সর্বোচ্চ: ${peak}, সর্বনিম্ন: ${low})।`
+        },
+        ta: {
+          peak: `${city} நகரில் 24 மணி நேர உச்ச மாசு ${peak}, சராசரி ${avg} (${who}).`,
+          vent: `இன்று சிறந்த காற்றோட்ட நேரம் ${low}. பிற்பகல் 1–4 மணிக்குள் காற்றோட்டம் செய்யவும்.`,
+          weather: `${city} வானிலை: ${temp}, ${hum}, மற்றும் ${wind}.`,
+          senior: `தற்போதைய AQI ${currentAQI}. முதியவர்கள் மற்றும் குழந்தைகள் கவனமாக இருக்க வேண்டும்.`,
+          plant: `உள்ளே ஸ்னேக் பிளான்ட், அரேகா பாம்; வெளியே அரச மரம், வேம்பு, ஆலமரம் நடவும்.`,
+          remedy: `துளசி-இஞ்சி-மிளகு கஷாயம் அல்லது ஓமம்-புதினா ஆவி பிடிக்கவும் (தாவல் 3).`,
+          badge: `உங்கள் தற்போதைய புள்ளிகள் ${pts}. 0–5 முதல் 1,00,00,000 வரை 8 பிரிவுகள் மற்றும் 9 நிலைகள் உள்ளன.`,
+          grap: `தற்போதைய AQI ${currentAQI}.`,
+          default: `${city} AQI: ${currentAQI} (உச்சம்: ${peak}, குறைவு: ${low}).`
+        },
+        es: {
+          peak: `En ${city}, el pico de smog en 24h es ${peak} y el promedio es ${avg} (${who}).`,
+          vent: `La mejor dispersión hoy es ${low}. Ventila entre las 13:00 y las 16:00.`,
+          weather: `Clima en ${city}: ${temp}, ${hum} y ${wind}.`,
+          senior: `Con AQI ${currentAQI}, los adultos mayores y niños deben limitar la exposición exterior.`,
+          plant: `En interiores: lengua de suegra, palma areca y lirio de paz; en exteriores: neem, higuera y banyan.`,
+          remedy: `Prueba infusión de tulsi, jengibre y pimienta o vapor con ajwain y menta (Pestaña 3).`,
+          badge: `Tienes ${pts} pts. La escala va de 0–5 hasta 1,00,00,000 pts en 8 categorías × 9 niveles.`,
+          grap: `AQI actual: ${currentAQI}.`,
+          default: `${city} AQI: ${currentAQI} (Pico: ${peak}, Mínimo: ${low}).`
+        },
+        fr: {
+          peak: `À ${city}, le pic de smog sur 24h est de ${peak} pour une moyenne de ${avg} (${who}).`,
+          vent: `Le meilleur creux de dispersion aujourd’hui est ${low}. Aérez entre 13h et 16h.`,
+          weather: `Météo à ${city} : ${temp}, ${hum} et ${wind}.`,
+          senior: `À ${currentAQI} AQI, les personnes âgées et enfants doivent éviter l’air extérieur chargé.`,
+          plant: `En intérieur : sansevieria, palmier areca et lis de paix ; en extérieur : neem, figuier et banian.`,
+          remedy: `Tisane gingembre-tulsi ou inhalation de vapeur (Onglet 3). Consultez un médecin en cas de gêne respiratoire.`,
+          badge: `Vous avez ${pts} pts. Progression de 0–5 à 1,00,00,000 pts sur 8 catégories × 9 sous-niveaux.`,
+          grap: `AQI actuel : ${currentAQI}.`,
+          default: `${city} AQI : ${currentAQI} (Pic : ${peak}, Creux : ${low}).`
+        }
+      };
+
+      const langPack = packs[currentLang] || packs.en;
+      return langPack[topic] || langPack.default;
+    }
+
     function sendChat() {
       const inp = document.getElementById('chatInput');
       const q = inp.value.trim();
@@ -1727,21 +2067,47 @@
       log.innerHTML += `<div class="chat-msg" style="border-color:var(--accent);"><strong>You:</strong> ${q}</div>`;
 
       const ql = q.toLowerCase();
-      let reply = `At current AQI (${currentAQI}), keep bedroom doors sealed until the 1–4 PM dispersion window and wet-mop floors.`;
-      if (ql.includes('senior') || ql.includes('walk')) {
-        reply = currentAQI > 200
-          ? `Current AQI is ${currentAQI}. Seniors should avoid morning/night outdoor walks and stay in a sealed room with indoor plants or HEPA filtration.`
-          : `Current AQI is ${currentAQI}, which is mild—short afternoon walks between 1–4 PM are fine.`;
-      } else if (ql.includes('plant') || ql.includes('tree') || ql.includes('bedroom')) {
-        reply = `Snake Plant (releases O₂ at night), Areca Palm, and Peace Lily suit indoor spaces, while Peepal, Neem, Banyan, Arjun, and Ashoka build strong outdoor canopies.`;
-      } else if (ql.includes('badge') || ql.includes('wood') || ql.includes('tier')) {
-        reply = `You progress from 0–5 pts daily milestones up to 1,00,00,000 pts across 8 categories (Wood, Iron, Steel, Bronze, Silver, Gold, Platinum, Diamond)—each with 9 sub-tiers starting with Tier 1 Raw Wood (500 pts) and Tier 2 White Wood (1,500 pts)!`;
+      const data = {
+        city: document.getElementById('heroLocation').textContent,
+        peak: document.getElementById('indPeak').textContent,
+        low: document.getElementById('indLow').textContent,
+        avg: document.getElementById('indAvg').textContent,
+        who: document.getElementById('indWho').textContent,
+        wind: document.getElementById('wWind').textContent,
+        temp: document.getElementById('wTemp').textContent,
+        hum: document.getElementById('wHum').textContent,
+        pts: state.points.toLocaleString('en-IN')
+      };
+
+      let topic = 'default';
+      if (ql.includes('peak') || ql.includes('smog') || ql.includes('high') || ql.includes('max') || ql.includes('अधिकतम') || ql.includes('कमाल') || ql.includes('pico') || ql.includes('pic')) {
+        topic = 'peak';
+      } else if (ql.includes('vent') || ql.includes('window') || ql.includes('low') || ql.includes('dip') || ql.includes('open') || ql.includes('वेंटिलेशन') || ql.includes('वायुवीजन') || ql.includes('aération') || ql.includes('ventila')) {
+        topic = 'vent';
+      } else if (ql.includes('wind') || ql.includes('weather') || ql.includes('temp') || ql.includes('humid') || ql.includes('मौसम') || ql.includes('हवामान') || ql.includes('clima') || ql.includes('météo')) {
+        topic = 'weather';
+      } else if (ql.includes('senior') || ql.includes('walk') || ql.includes('child') || ql.includes('kid') || ql.includes('mask') || ql.includes('बुजुर्ग') || ql.includes('ज्येष्ठ')) {
+        topic = 'senior';
+      } else if (ql.includes('plant') || ql.includes('tree') || ql.includes('bedroom') || ql.includes('oxygen') || ql.includes('पौधे') || ql.includes('वृक्ष') || ql.includes('रोपे') || ql.includes('plante') || ql.includes('arbre')) {
+        topic = 'plant';
+      } else if (ql.includes('remed') || ql.includes('kadha') || ql.includes('cough') || ql.includes('throat') || ql.includes('steam') || ql.includes('tulsi') || ql.includes('उपचार') || ql.includes('काढ़ा') || ql.includes('भाप')) {
+        topic = 'remedy';
+      } else if (ql.includes('badge') || ql.includes('wood') || ql.includes('tier') || ql.includes('point') || ql.includes('rank') || ql.includes('बैज') || ql.includes('अंक') || ql.includes('गुण')) {
+        topic = 'badge';
+      } else if (ql.includes('grap') || ql.includes('rule') || ql.includes('stage')) {
+        topic = 'grap';
       }
 
+      const reply = localizeReply(topic, data);
       log.innerHTML += `<div class="chat-msg"><strong>Nio Copilot:</strong> ${reply}</div>`;
       log.scrollTop = log.scrollHeight;
       inp.value = '';
     }
+
+    document.getElementById('themeSelect').value = currentTheme;
+    document.getElementById('langSelect').value = currentLang;
+    changeTheme(currentTheme);
+    changeLanguage(currentLang);
 
     window.addEventListener('resize', drawAQIChart);
     applyManualPreset();
