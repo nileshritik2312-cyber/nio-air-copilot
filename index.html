@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#0f172a" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
-  <title>Nio Air Copilot — Air Quality & Weather Action Hub</title>
+  <title>Nio Air Copilot — Air Quality, Nature & Community Hub</title>
   <style>
     :root {
       --bg: #0c121e;
-      --surface: rgba(24, 33, 52, 0.78);
+      --surface: rgba(24, 33, 52, 0.82);
       --surface-solid: #161f33;
       --surface-pill: rgba(255, 255, 255, 0.08);
       --border: rgba(255, 255, 255, 0.11);
@@ -31,13 +31,12 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: 4.5rem;
+      padding-bottom: 5.5rem;
       min-height: 100vh;
     }
 
-    /* Top Minimal Bar */
     .top-bar {
-      max-width: 960px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 1rem 1.25rem 0.5rem;
       display: flex;
@@ -46,44 +45,38 @@
       align-items: center;
       gap: 0.75rem;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
-    .brand-logo {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
+    .brand { display: flex; align-items: center; gap: 0.65rem; }
+    .brand-logo { width: 40px; height: 40px; border-radius: 11px; border: 1px solid var(--border); }
+    .brand-title { font-size: 1.08rem; font-weight: 700; }
+    .top-actions { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+    .lang-btn {
+      background: var(--surface-solid);
       border: 1px solid var(--border);
-    }
-    .brand-title {
-      font-size: 1.05rem;
+      color: var(--accent);
+      padding: 0.38rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      cursor: pointer;
     }
     .points-chip {
       background: rgba(74, 222, 128, 0.14);
       border: 1px solid rgba(74, 222, 128, 0.4);
       color: #bbf7d0;
-      padding: 0.4rem 0.9rem;
+      padding: 0.38rem 0.85rem;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
     }
 
     .container {
-      max-width: 960px;
+      max-width: 1040px;
       margin: 0 auto;
       padding: 0.75rem 1.25rem;
       display: grid;
       gap: 1.15rem;
     }
 
-    /* Google Weather Style Pill Search Bar */
     .search-shell {
       background: var(--surface-solid);
       border: 1px solid var(--border);
@@ -96,40 +89,29 @@
     }
     .search-shell input {
       flex: 1;
-      min-width: 120px;
+      min-width: 110px;
       background: transparent;
       border: none;
       color: var(--text);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       outline: none;
     }
-    .search-shell input::placeholder { color: var(--subtle); }
     .pill-btn {
       background: var(--surface-pill);
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 0.48rem 0.95rem;
-      font-size: 0.84rem;
+      padding: 0.46rem 0.9rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      transition: background 0.15s ease, transform 0.1s ease;
     }
     .pill-btn:hover { background: rgba(255, 255, 255, 0.15); }
-    .pill-btn.primary {
-      background: #7dd3fc;
-      color: #082f49;
-      border-color: transparent;
-    }
-    .pill-btn.primary:hover { background: #bae6fd; }
+    .pill-btn.primary { background: #7dd3fc; color: #082f49; border-color: transparent; }
+    .pill-btn.green { background: #4ade80; color: #052e16; border-color: transparent; }
 
-    .city-chips {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.45rem;
-    }
+    .city-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; }
     .chip {
       background: var(--surface-pill);
       border: 1px solid var(--border);
@@ -139,7 +121,6 @@
       font-size: 0.78rem;
       cursor: pointer;
     }
-    .chip:hover { color: var(--text); border-color: var(--accent); }
     .preset-select {
       margin-left: auto;
       background: var(--surface-solid);
@@ -148,93 +129,48 @@
       border-radius: 999px;
       padding: 0.28rem 0.75rem;
       font-size: 0.78rem;
-      outline: none;
     }
 
-    /* Dynamic Atmospheric Hero Card */
     .weather-hero {
       background: var(--hero-grad);
       border: 1px solid var(--border);
       border-radius: 28px;
-      padding: 1.65rem 1.75rem;
+      padding: 1.55rem 1.7rem;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
       display: grid;
-      gap: 1.25rem;
+      gap: 1.1rem;
       transition: background 0.45s ease;
     }
-    .hero-main {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1.25rem;
-    }
-    .hero-location {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-    .hero-sub {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 0.15rem;
-    }
-    .hero-score-row {
-      display: flex;
-      align-items: center;
-      gap: 1.1rem;
-      margin-top: 0.65rem;
-    }
-    .hero-aqi {
-      font-size: 4.25rem;
-      font-weight: 700;
-      line-height: 0.95;
-      letter-spacing: -0.03em;
-    }
-    .hero-condition {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
+    .hero-main { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+    .hero-location { font-size: 1.35rem; font-weight: 700; }
+    .hero-sub { font-size: 0.84rem; color: var(--muted); margin-top: 0.15rem; }
+    .hero-score-row { display: flex; align-items: center; gap: 1rem; margin-top: 0.6rem; }
+    .hero-aqi { font-size: 4rem; font-weight: 700; line-height: 0.95; }
     .status-pill {
       display: inline-block;
-      padding: 0.28rem 0.75rem;
+      padding: 0.26rem 0.72rem;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       width: fit-content;
+    }
+    .weather-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.45rem; }
+    .w-pill {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 0.25rem 0.7rem;
+      font-size: 0.78rem;
     }
     .hero-icon-box {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.35rem;
-      background: rgba(0, 0, 0, 0.2);
+      gap: 0.3rem;
+      background: rgba(0, 0, 0, 0.22);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 22px;
-      padding: 0.9rem 1.2rem;
-    }
-    .hero-advice {
-      background: rgba(0, 0, 0, 0.24);
-      border-radius: 16px;
-      padding: 0.8rem 1rem;
-      font-size: 0.9rem;
-      color: #f1f5f9;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    /* AQI Spectrum Gauge */
-    .spectrum-wrap {
-      display: grid;
-      gap: 0.45rem;
-    }
-    .spectrum-labels {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.74rem;
-      color: var(--muted);
+      padding: 0.85rem 1.15rem;
     }
     .spectrum-bar {
       position: relative;
@@ -249,65 +185,49 @@
       width: 16px;
       height: 16px;
       border-radius: 50%;
-      background: #ffffff;
+      background: #fff;
       border: 3px solid #0f172a;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
       transition: left 0.4s ease;
     }
+    .hero-advice {
+      background: rgba(0, 0, 0, 0.24);
+      border-radius: 16px;
+      padding: 0.75rem 1rem;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
 
-    /* Material You Cards */
     .m-card {
       background: var(--surface);
       backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 1.25rem 1.35rem;
+      padding: 1.2rem 1.3rem;
       display: grid;
-      gap: 0.95rem;
+      gap: 0.9rem;
     }
-    .card-title-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .card-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--text);
-    }
+    .card-title-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem; }
+    .card-title { font-size: 0.98rem; font-weight: 700; }
 
-    /* Google Weather Style Hourly Strip */
-    .hourly-strip {
-      display: flex;
-      gap: 0.6rem;
-      overflow-x: auto;
-      padding-bottom: 0.35rem;
-      scrollbar-width: thin;
-    }
+    .hourly-strip { display: flex; gap: 0.55rem; overflow-x: auto; padding-bottom: 0.3rem; }
     .hour-tile {
-      min-width: 72px;
+      min-width: 70px;
       background: rgba(12, 18, 30, 0.55);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 0.65rem 0.45rem;
+      border-radius: 16px;
+      padding: 0.6rem 0.4rem;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.3rem;
     }
-    .hour-tile.safe-slot {
-      border-color: rgba(125, 211, 252, 0.45);
-      background: rgba(56, 189, 248, 0.1);
-    }
-    .hour-time { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
-    .hour-emoji { font-size: 1.2rem; }
-    .hour-aqi { font-size: 0.88rem; font-weight: 700; }
-
+    .hour-tile.safe-slot { border-color: rgba(125, 211, 252, 0.45); background: rgba(56, 189, 248, 0.1); }
     .canvas-wrap {
       width: 100%;
-      height: 175px;
+      height: 165px;
       background: rgba(12, 18, 30, 0.5);
       border: 1px solid var(--border);
       border-radius: 18px;
@@ -315,71 +235,45 @@
     }
     #aqiChart { width: 100%; height: 100%; display: block; }
 
-    /* 4-Tile Conditions Grid */
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 0.75rem;
-    }
+    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.7rem; }
     .metric-tile {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 1rem 1.15rem;
+      border-radius: 20px;
+      padding: 0.9rem 1.05rem;
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
+      gap: 0.2rem;
     }
-    .metric-lbl { font-size: 0.78rem; color: var(--subtle); font-weight: 600; }
-    .metric-val { font-size: 1.35rem; font-weight: 700; }
-    .metric-note { font-size: 0.76rem; color: var(--muted); }
+    .metric-lbl { font-size: 0.74rem; color: var(--subtle); font-weight: 600; }
+    .metric-val { font-size: 1.25rem; font-weight: 700; }
 
-    /* Segmented Material Tabs */
-    .nav-pills {
-      display: flex;
-      gap: 0.45rem;
-      overflow-x: auto;
-      padding: 0.2rem 0;
-    }
+    .nav-pills { display: flex; gap: 0.45rem; overflow-x: auto; padding: 0.2rem 0; }
     .nav-pill {
       background: var(--surface-solid);
       color: var(--muted);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 0.55rem 1.1rem;
-      font-size: 0.85rem;
+      padding: 0.52rem 1rem;
+      font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
     }
-    .nav-pill.active {
-      background: #e0f2fe;
-      color: #0c4a6e;
-      border-color: transparent;
-    }
+    .nav-pill.active { background: #e0f2fe; color: #0c4a6e; border-color: transparent; }
 
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1rem;
-    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1rem; }
     .timer-display {
       background: rgba(12, 18, 30, 0.55);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 1.1rem;
+      padding: 1rem;
       text-align: center;
     }
-    .timer-digits {
-      font-size: 2.2rem;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      color: var(--accent);
-      margin: 0.25rem 0 0.65rem;
-    }
-    .checklist { display: grid; gap: 0.6rem; }
-    .task-row {
-      background: rgba(12, 18, 30, 0.45);
+    .timer-digits { font-size: 2.1rem; font-weight: 700; color: var(--accent); margin: 0.25rem 0 0.6rem; }
+    .checklist { display: grid; gap: 0.55rem; }
+    .task-row, .info-tile {
+      background: rgba(12, 18, 30, 0.48);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 0.75rem 0.9rem;
@@ -387,56 +281,142 @@
       justify-content: space-between;
       align-items: center;
       gap: 0.75rem;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
+    .info-tile { flex-direction: column; align-items: stretch; gap: 0.35rem; }
     .task-row.done { opacity: 0.62; border-color: rgba(74, 222, 128, 0.45); }
+
+    .visual-card {
+      background: rgba(12, 18, 30, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 0.95rem;
+      display: flex;
+      gap: 0.9rem;
+      align-items: flex-start;
+    }
+    .botanical-art {
+      width: 68px;
+      height: 68px;
+      min-width: 68px;
+      border-radius: 16px;
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-list { padding-left: 1.15rem; font-size: 0.83rem; color: var(--muted); display: grid; gap: 0.25rem; }
+
+    .media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.8rem; }
+    .media-post {
+      background: rgba(12, 18, 30, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .media-post img, .media-post video { width: 100%; height: 150px; object-fit: cover; background: #080d1a; }
+    .media-body { padding: 0.75rem; font-size: 0.83rem; display: grid; gap: 0.25rem; }
+
+    .scope-tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .scope-btn {
+      background: rgba(12, 18, 30, 0.6);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 0.28rem 0.7rem;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .scope-btn.active { background: var(--accent); color: #082f49; font-weight: 700; border-color: transparent; }
+
+    .milestone-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(12, 18, 30, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.8rem;
+    }
+    .milestone-row.reached {
+      border-color: rgba(74, 222, 128, 0.55);
+      background: rgba(74, 222, 128, 0.1);
+    }
+
+    .badge-grid-9 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+    .sub-badge {
+      background: rgba(12, 18, 30, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.6rem 0.45rem;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .sub-badge.unlocked {
+      border-color: rgba(250, 204, 21, 0.6);
+      background: linear-gradient(145deg, rgba(250, 204, 21, 0.14), rgba(56, 189, 248, 0.1));
+      color: var(--text);
+    }
+
     .field-input, .field-select {
       width: 100%;
       background: rgba(12, 18, 30, 0.65);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 0.6rem 0.85rem;
+      padding: 0.58rem 0.85rem;
       border-radius: 14px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       outline: none;
     }
-    .stat-trio {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.6rem;
-      text-align: center;
-    }
-    .stat-pill {
-      background: rgba(12, 18, 30, 0.55);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 0.75rem 0.5rem;
-    }
-    .stat-num { font-size: 1.15rem; font-weight: 700; color: var(--green); }
-    .stat-cap { font-size: 0.74rem; color: var(--subtle); }
-    .info-tile {
-      background: rgba(12, 18, 30, 0.45);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 0.85rem 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-    .badge-wrap { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-    .m-badge {
-      font-size: 0.76rem;
-      padding: 0.3rem 0.7rem;
+    .stat-trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; text-align: center; }
+    .stat-pill { background: rgba(12, 18, 30, 0.55); border: 1px solid var(--border); border-radius: 16px; padding: 0.7rem 0.45rem; }
+    .stat-num { font-size: 1.1rem; font-weight: 700; color: var(--green); }
+    .stat-cap { font-size: 0.72rem; color: var(--subtle); }
+
+    .copilot-fab {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 1.25rem;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #082f49;
+      border: none;
       border-radius: 999px;
-      background: rgba(12, 18, 30, 0.55);
-      border: 1px solid var(--border);
-      color: var(--subtle);
+      padding: 0.68rem 1.1rem;
+      font-size: 0.86rem;
+      font-weight: 800;
+      box-shadow: 0 10px 25px rgba(56, 189, 248, 0.35);
+      cursor: pointer;
+      z-index: 180;
     }
-    .m-badge.unlocked {
-      border-color: rgba(250, 204, 21, 0.5);
-      color: #fef08a;
-      background: rgba(250, 204, 21, 0.12);
+    .copilot-drawer {
+      position: fixed;
+      bottom: 4.5rem;
+      left: 1.25rem;
+      width: min(360px, calc(100vw - 2.5rem));
+      background: #131c31;
+      border: 1px solid var(--accent);
+      border-radius: 22px;
+      padding: 1rem;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+      z-index: 190;
+      display: grid;
+      gap: 0.65rem;
     }
+    .chat-log { max-height: 190px; overflow-y: auto; display: grid; gap: 0.45rem; font-size: 0.82rem; }
+    .chat-msg { background: rgba(12, 18, 30, 0.75); border: 1px solid var(--border); border-radius: 14px; padding: 0.55rem 0.75rem; }
+
     .hidden { display: none !important; }
     .toast {
       position: fixed;
@@ -445,11 +425,10 @@
       background: #1e293b;
       border: 1px solid var(--accent);
       color: var(--text);
-      padding: 0.75rem 1.1rem;
+      padding: 0.7rem 1.05rem;
       border-radius: 999px;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
       z-index: 200;
       opacity: 0;
       transform: translateY(10px);
@@ -457,12 +436,7 @@
       pointer-events: none;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
-    footer {
-      text-align: center;
-      color: var(--subtle);
-      font-size: 0.78rem;
-      margin-top: 1.5rem;
-    }
+    footer { text-align: center; color: var(--subtle); font-size: 0.78rem; margin-top: 1.5rem; }
   </style>
 </head>
 <body>
@@ -471,18 +445,20 @@
       <img src="icon.svg" alt="Nio Air Copilot" class="brand-logo" />
       <span class="brand-title">Nio Air Copilot</span>
     </div>
-    <div class="points-chip">
-      <span>★</span> <span id="userPoints">0</span> pts · <span id="userRank">Air Scout</span>
+    <div class="top-actions">
+      <button class="lang-btn" id="langToggle" onclick="toggleLanguage()">हिंदी / EN</button>
+      <div class="points-chip">
+        ★ <span id="userPoints">0</span> pts · <span id="userRank">Tier 1 · Raw Wood</span>
+      </div>
     </div>
   </div>
 
   <main class="container">
-    <!-- Google Weather Style Search Bar -->
     <div class="search-shell">
       <span style="color:var(--subtle);">🔍</span>
       <input type="text" id="cityInput" placeholder="Search city (e.g., Indore, Delhi, Bhopal)..." onkeydown="if(event.key==='Enter') searchCityAQI()" />
-      <button class="pill-btn" onclick="detectMyLocation()">📍 My Location</button>
-      <button class="pill-btn primary" onclick="searchCityAQI()">Check</button>
+      <button class="pill-btn" onclick="detectMyLocation()" data-i18n="myLoc">📍 My Location</button>
+      <button class="pill-btn primary" onclick="searchCityAQI()" data-i18n="checkBtn">Check</button>
     </div>
 
     <div class="city-chips">
@@ -490,7 +466,7 @@
       <button class="chip" onclick="quickCity('Delhi')">New Delhi</button>
       <button class="chip" onclick="quickCity('Bhopal')">Bhopal</button>
       <button class="chip" onclick="quickCity('Mumbai')">Mumbai</button>
-      <select class="preset-select" id="profileSelect" onchange="applyManualPreset()" title="Offline Simulation Modes">
+      <select class="preset-select" id="profileSelect" onchange="applyManualPreset()">
         <option value="">Offline Presets</option>
         <option value="65">Good Air (AQI 65)</option>
         <option value="145">Moderate (AQI 145 · GRAP I)</option>
@@ -500,39 +476,33 @@
       </select>
     </div>
 
-    <!-- Dynamic Atmospheric Hero Card -->
     <section class="weather-hero" id="weatherHero">
       <div class="hero-main">
         <div>
           <div class="hero-location" id="heroLocation">Offline Simulation Mode</div>
-          <div class="hero-sub" id="heroUpdated">Select a city or tap My Location for live satellite & ground telemetry</div>
+          <div class="hero-sub" id="heroUpdated">Select a city or tap My Location for live air & weather telemetry</div>
           <div class="hero-score-row">
             <span class="hero-aqi" id="aqiValue">385</span>
-            <div class="hero-condition">
+            <div style="display:flex;flex-direction:column;gap:0.25rem;">
               <span class="status-pill" id="grapBadge" style="background:#f87171;color:#450a0a;">GRAP Stage III · Severe</span>
               <span class="hero-sub" id="heroParticulates">PM2.5: 231 µg/m³ · PM10: 310 µg/m³</span>
             </div>
           </div>
+          <div class="weather-pills">
+            <span class="w-pill" id="wTemp">🌡️ Temp: 16°C</span>
+            <span class="w-pill" id="wHum">💧 Humidity: 74%</span>
+            <span class="w-pill" id="wWind">🌬️ Wind: 5.2 km/h (Low Dispersion)</span>
+          </div>
         </div>
 
         <div class="hero-icon-box">
-          <span id="heroWeatherEmoji" style="font-size:2.6rem;line-height:1;">🌫️</span>
-          <span id="heroSkyLabel" style="font-size:0.82rem;font-weight:700;color:var(--text);">Dense Winter Smog</span>
+          <span id="heroWeatherEmoji" style="font-size:2.5rem;line-height:1;">🌫️</span>
+          <span id="heroSkyLabel" style="font-size:0.8rem;font-weight:700;">Dense Winter Smog</span>
         </div>
       </div>
 
-      <!-- Air Quality Spectrum Bar -->
-      <div class="spectrum-wrap">
-        <div class="spectrum-labels">
-          <span>0 Good</span>
-          <span>100 GRAP I</span>
-          <span>200 GRAP II</span>
-          <span>300 GRAP III</span>
-          <span>400+ GRAP IV</span>
-        </div>
-        <div class="spectrum-bar">
-          <div class="spectrum-marker" id="spectrumMarker" style="left: 77%;"></div>
-        </div>
+      <div class="spectrum-bar">
+        <div class="spectrum-marker" id="spectrumMarker" style="left: 77%;"></div>
       </div>
 
       <div class="hero-advice">
@@ -541,105 +511,386 @@
       </div>
     </section>
 
-    <!-- Google Weather Style Hourly Strip + Smog Curve -->
     <section class="m-card">
       <div class="card-title-row">
-        <span class="card-title">Hourly Air Quality & 24-Hour Dispersion Curve</span>
-        <span style="font-size:0.76rem;color:var(--accent);">Blue highlight = 1–4 PM Safe Window</span>
+        <span class="card-title" data-i18n="hourlyTitle">Hourly Air Quality & 24-Hour Dispersion Curve</span>
+        <span style="font-size:0.75rem;color:var(--accent);">Blue highlight = 1–4 PM Safe Window</span>
       </div>
-
       <div class="hourly-strip" id="hourlyStrip"></div>
-
-      <div class="canvas-wrap">
-        <canvas id="aqiChart"></canvas>
-      </div>
+      <div class="canvas-wrap"><canvas id="aqiChart"></canvas></div>
     </section>
 
-    <!-- 4-Tile Atmospheric Conditions Grid -->
     <section class="metrics-grid">
-      <div class="metric-tile">
-        <span class="metric-lbl">24H PEAK SMOG</span>
-        <span class="metric-val" id="indPeak" style="color:var(--red);">--</span>
-        <span class="metric-note">Highest inversion trap</span>
-      </div>
-      <div class="metric-tile">
-        <span class="metric-lbl">BEST VENTILATION DIP</span>
-        <span class="metric-val" id="indLow" style="color:var(--green);">--</span>
-        <span class="metric-note">Lowest outdoor PM2.5</span>
-      </div>
-      <div class="metric-tile">
-        <span class="metric-lbl">24H MEAN AQI</span>
-        <span class="metric-val" id="indAvg" style="color:var(--accent);">--</span>
-        <span class="metric-note">Daily exposure average</span>
-      </div>
-      <div class="metric-tile">
-        <span class="metric-lbl">WHO LIMIT RATIO</span>
-        <span class="metric-val" id="indWho" style="color:var(--yellow);">--</span>
-        <span class="metric-note">Safe baseline: 15 µg/m³</span>
-      </div>
+      <div class="metric-tile"><span class="metric-lbl">24H PEAK SMOG</span><span class="metric-val" id="indPeak" style="color:var(--red);">--</span></div>
+      <div class="metric-tile"><span class="metric-lbl">BEST VENTILATION DIP</span><span class="metric-val" id="indLow" style="color:var(--green);">--</span></div>
+      <div class="metric-tile"><span class="metric-lbl">24H MEAN AQI</span><span class="metric-val" id="indAvg" style="color:var(--accent);">--</span></div>
+      <div class="metric-tile"><span class="metric-lbl">WHO LIMIT RATIO</span><span class="metric-val" id="indWho" style="color:var(--yellow);">--</span></div>
     </section>
 
-    <!-- Segmented Navigation Pills -->
     <nav class="nav-pills" role="tablist">
-      <button class="nav-pill active" onclick="switchTab('iaq', this)">Indoor Air & Timer</button>
-      <button class="nav-pill" onclick="switchTab('bulk', this)">Society Group-Buy</button>
-      <button class="nav-pill" onclick="switchTab('shelter', this)">Shelter & SOS Hub</button>
-      <button class="nav-pill" onclick="switchTab('civic', this)">Report & Points</button>
+      <button class="nav-pill active" onclick="switchTab('iaq', this)" data-i18n="tabIaq">1. Indoor Air & Timer</button>
+      <button class="nav-pill" onclick="switchTab('nature', this)" data-i18n="tabNature">2. Daily Plants & Trees</button>
+      <button class="nav-pill" onclick="switchTab('remedy', this)" data-i18n="tabRemedy">3. Certified Remedies</button>
+      <button class="nav-pill" onclick="switchTab('community', this)" data-i18n="tabComm">4. Rewards, 72 Badges & Rank</button>
+      <button class="nav-pill" onclick="switchTab('bulk', this)" data-i18n="tabBulk">5. Group-Buy</button>
+      <button class="nav-pill" onclick="switchTab('shelter', this)" data-i18n="tabShelter">6. Shelter & SOS</button>
     </nav>
 
     <!-- TAB 1: Indoor Air & Timer -->
     <section id="tab-iaq" class="grid-2">
       <div class="m-card">
         <div class="card-title-row">
-          <span class="card-title">Safe Ventilation Window</span>
-          <span class="m-badge" id="windowStatus">Checking...</span>
+          <span class="card-title">Safe Ventilation Window (1–4 PM)</span>
+          <span class="sub-badge" id="windowStatus" style="padding:0.25rem 0.65rem;">Checking...</span>
         </div>
-        <p style="font-size:0.86rem;color:var(--muted);">
+        <p style="font-size:0.85rem;color:var(--muted);">
           Cross-ventilate briefly only during peak afternoon solar dispersion (1:00 PM – 4:00 PM) when ground-level smog lifts.
         </p>
         <div class="timer-display">
-          <div style="font-size:0.78rem;color:var(--subtle);" id="timerLabel">Next Safe Window Opens In</div>
+          <div style="font-size:0.76rem;color:var(--subtle);" id="timerLabel">Next Safe Window Opens In</div>
           <div class="timer-digits" id="ventTimer">--:--:--</div>
           <button class="pill-btn primary" onclick="startFlushTimer()">Start 15-Min Rapid Air Flush</button>
         </div>
-        <div id="flushBar" class="hidden" style="background:rgba(56,189,248,0.12);padding:0.65rem;border-radius:14px;text-align:center;font-size:0.85rem;">
+        <div id="flushBar" class="hidden" style="background:rgba(56,189,248,0.12);padding:0.65rem;border-radius:14px;text-align:center;font-size:0.84rem;">
           Active Flush: <strong id="flushClock">15:00</strong> — Seal windows when timer finishes
         </div>
       </div>
 
       <div class="m-card">
         <div class="card-title-row">
-          <span class="card-title">Zero-Cost IAQ Checklist</span>
-          <span style="font-size:0.78rem;color:var(--green);">+15 pts each</span>
+          <span class="card-title">Zero-Cost IAQ Protocol</span>
+          <span style="font-size:0.76rem;color:var(--green);">+5 to +20 pts</span>
         </div>
         <div class="checklist">
           <div class="task-row" id="task-mop">
-            <span><strong>Wet-Mop Floors (No Dry Broom)</strong><br><small style="color:var(--subtle);">Traps settled fine dust without re-suspension.</small></span>
-            <button class="pill-btn primary" onclick="completeTask('task-mop', 15)">Done</button>
+            <span><strong>Wet-Mop Floors (No Dry Broom)</strong><br><small style="color:var(--subtle);">Traps settled fine dust (+5 pts).</small></span>
+            <button class="pill-btn primary" onclick="completeTask('task-mop', 5)">Done (+5)</button>
           </div>
           <div class="task-row" id="task-seal">
-            <span><strong>Damp Towel Door-Gap Seal</strong><br><small style="color:var(--subtle);">Blocks hallway smog from entering bedrooms.</small></span>
-            <button class="pill-btn primary" onclick="completeTask('task-seal', 15)">Done</button>
+            <span><strong>Damp Towel Door-Gap Seal</strong><br><small style="color:var(--subtle);">Blocks hallway smog (+10 pts).</small></span>
+            <button class="pill-btn primary" onclick="completeTask('task-seal', 10)">Done (+10)</button>
           </div>
           <div class="task-row" id="task-steam">
-            <span><strong>Kitchen Exhaust & Steam Check</strong><br><small style="color:var(--subtle);">Ventilate cooking fumes directly outdoors.</small></span>
-            <button class="pill-btn primary" onclick="completeTask('task-steam', 15)">Done</button>
-          </div>
-          <div class="task-row" id="task-bio">
-            <span><strong>Natural Bio-Filter Corner</strong><br><small style="color:var(--subtle);">Snake Plant / Areca Palm near sleeping zone.</small></span>
-            <button class="pill-btn primary" onclick="completeTask('task-bio', 15)">Done</button>
+            <span><strong>Kitchen Exhaust & Steam Check</strong><br><small style="color:var(--subtle);">Ventilate cooking fumes (+20 pts).</small></span>
+            <button class="pill-btn primary" onclick="completeTask('task-steam', 20)">Done (+20)</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 2: Society Group-Buy -->
+    <!-- TAB 2: Daily & Weekly Bio-Purifier Plants & Native Trees -->
+    <section id="tab-nature" class="grid-2 hidden">
+      <div class="m-card">
+        <div class="card-title-row">
+          <span class="card-title">🌿 Daily Indoor Bio-Purifiers (O₂ & VOC Filters)</span>
+          <span style="font-size:0.75rem;color:var(--green);">NASA Clean Air Study</span>
+        </div>
+
+        <div class="visual-card">
+          <div class="botanical-art">
+            <svg width="46" height="46" viewBox="0 0 64 64">
+              <rect x="20" y="44" width="24" height="14" rx="4" fill="#b45309"/>
+              <path d="M26 44 C22 26, 20 14, 24 8 C28 16, 29 28, 30 44 Z" fill="#4ade80"/>
+              <path d="M32 44 C30 22, 32 10, 35 6 C38 14, 37 28, 36 44 Z" fill="#22c55e"/>
+              <path d="M38 44 C40 28, 44 16, 42 10 C38 16, 36 28, 36 44 Z" fill="#86efac"/>
+            </svg>
+          </div>
+          <div style="display:grid;gap:0.35rem;">
+            <strong>1. Snake Plant (Sansevieria / नागफनी पौधा)</strong>
+            <p style="font-size:0.82rem;color:var(--muted);">Releases oxygen at night and filters formaldehyde, benzene, and nitrogen oxides in closed bedrooms.</p>
+            <ol class="step-list">
+              <li>Place 1 potted plant per 100 sq. ft. near sleeping zones.</li>
+              <li>Wipe leaves weekly with a damp cloth; water once every 10–12 days.</li>
+            </ol>
+            <button class="pill-btn green" style="width:fit-content;margin-top:0.25rem;" onclick="awardAction('Snake Plant Care Logged', 40)">Log Snake Plant (+40 pts)</button>
+          </div>
+        </div>
+
+        <div class="visual-card">
+          <div class="botanical-art">
+            <svg width="46" height="46" viewBox="0 0 64 64">
+              <rect x="21" y="45" width="22" height="13" rx="4" fill="#92400e"/>
+              <path d="M32 45 C24 30, 14 22, 10 18 M32 45 C26 26, 20 14, 18 8 M32 45 C38 26, 44 14, 46 8 M32 45 C40 30, 50 22, 54 18" stroke="#4ade80" stroke-width="4" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          <div style="display:grid;gap:0.35rem;">
+            <strong>2. Areca Palm (अरेका पाम — Natural Humidifier)</strong>
+            <p style="font-size:0.82rem;color:var(--muted);">Restores moisture in dry winter rooms and traps airborne fine dust across broad fronds.</p>
+            <ol class="step-list">
+              <li>Keep near bright indirect window light away from harsh afternoon drafts.</li>
+              <li>Mist leaves with clean water every 3 days to bind settled PM2.5.</li>
+            </ol>
+            <button class="pill-btn green" style="width:fit-content;margin-top:0.25rem;" onclick="awardAction('Areca Palm Care Logged', 40)">Log Areca Palm (+40 pts)</button>
+          </div>
+        </div>
+
+        <div class="visual-card">
+          <div class="botanical-art">
+            <svg width="46" height="46" viewBox="0 0 64 64">
+              <rect x="22" y="45" width="20" height="13" rx="4" fill="#78350f"/>
+              <path d="M32 45 C22 36, 16 28, 22 22 C28 28, 30 36, 32 45 Z" fill="#22c55e"/>
+              <path d="M32 45 C42 36, 48 28, 42 22 C36 28, 34 36, 32 45 Z" fill="#4ade80"/>
+              <path d="M32 45 L32 18 C36 14, 38 18, 32 24 Z" fill="#f8fafc"/>
+            </svg>
+          </div>
+          <div style="display:grid;gap:0.35rem;">
+            <strong>3. Peace Lily (पीस लिली — Mold & VOC Absorber)</strong>
+            <p style="font-size:0.82rem;color:var(--muted);">Neutralizes indoor chemical vapors from cleaners and damp winter walls.</p>
+            <ol class="step-list">
+              <li>Place in shaded living rooms or hallways (keep out of reach of pets).</li>
+              <li>Water when top inch of soil feels dry.</li>
+            </ol>
+            <button class="pill-btn green" style="width:fit-content;margin-top:0.25rem;" onclick="awardAction('Peace Lily Care Logged', 40)">Log Peace Lily (+40 pts)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="m-card">
+        <div class="card-title-row">
+          <span class="card-title">🌳 Weekly Native Tree Drives (Community O₂ Shield)</span>
+          <span style="font-size:0.75rem;color:var(--accent);">+100 pts / Sapling</span>
+        </div>
+
+        <div class="visual-card">
+          <div class="botanical-art" style="background:rgba(56,189,248,0.1);border-color:rgba(56,189,248,0.3);">
+            <svg width="48" height="48" viewBox="0 0 64 64">
+              <rect x="29" y="36" width="6" height="20" rx="2" fill="#92400e"/>
+              <circle cx="32" cy="24" r="16" fill="#22c55e"/>
+              <circle cx="22" cy="28" r="10" fill="#4ade80"/>
+              <circle cx="42" cy="28" r="10" fill="#16a34a"/>
+            </svg>
+          </div>
+          <div style="display:grid;gap:0.35rem;">
+            <strong>1. Peepal & Neem Duo (पीपल और नीम)</strong>
+            <p style="font-size:0.82rem;color:var(--muted);">High-canopy native pair that captures coarse road dust and purifies surrounding micro-climates.</p>
+            <ol class="step-list">
+              <li>Dig a 2×2 ft pit along school, park, or colony boundaries.</li>
+              <li>Mix 50% garden soil + 50% compost and install a bamboo tree guard.</li>
+            </ol>
+            <button class="pill-btn primary" style="width:fit-content;margin-top:0.25rem;" onclick="awardAction('Peepal/Neem Sapling Planted', 100)">Pledge Peepal/Neem (+100 pts)</button>
+          </div>
+        </div>
+
+        <div class="visual-card">
+          <div class="botanical-art" style="background:rgba(56,189,248,0.1);border-color:rgba(56,189,248,0.3);">
+            <svg width="48" height="48" viewBox="0 0 64 64">
+              <rect x="27" y="34" width="10" height="22" rx="2" fill="#78350f"/>
+              <path d="M22 36 L18 54 M42 36 L46 54" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>
+              <ellipse cx="32" cy="24" rx="22" ry="13" fill="#15803d"/>
+              <ellipse cx="32" cy="21" rx="16" ry="9" fill="#4ade80"/>
+            </svg>
+          </div>
+          <div style="display:grid;gap:0.35rem;">
+            <strong>2. Banyan Tree (बरगद — Heavy PM10 Sink)</strong>
+            <p style="font-size:0.82rem;color:var(--muted);">Massive waxy leaves trap heavy vehicular soot and stabilize local community parks.</p>
+            <ol class="step-list">
+              <li>Select open community grounds with at least 15 ft clear radius.</li>
+              <li>Water deeply twice a week for the first 6 months.</li>
+            </ol>
+            <button class="pill-btn primary" style="width:fit-content;margin-top:0.25rem;" onclick="awardAction('Banyan Tree Sapling Planted', 100)">Pledge Banyan (+100 pts)</button>
+          </div>
+        </div>
+
+        <div class="visual-card">
+          <div class="botanical-art" style="background:rgba(56,189,248,0.1);border-color:rgba(56,189,248,0.3);">
+            <svg width="48" height="48" viewBox="0 0 64 64">
+              <rect x="30" y="40" width="4" height="16" fill="#92400e"/>
+              <polygon points="32,8 20,42 44,42" fill="#22c55e"/>
+              <polygon points="32,16 22,42 42,42" fill="#4ade80"/>
+            </svg>
+          </div>
+          <div style="display:grid;gap:0.35rem;">
+            <strong>3. Arjun & Ashoka Perimeter Wall (अर्जुन और अशोक)</strong>
+            <p style="font-size:0.82rem;color:var(--muted);">Tall columnar foliage acts as a living dust-curtain along apartment boundary walls.</p>
+            <ol class="step-list">
+              <li>Plant saplings 6 ft apart along main-road facing society walls.</li>
+              <li>Upload photo proof in Tab 4 for +50 bonus Green Wall points.</li>
+            </ol>
+            <button class="pill-btn primary" style="width:fit-content;margin-top:0.25rem;" onclick="awardAction('Arjun/Ashoka Sapling Planted', 100)">Pledge Arjun/Ashoka (+100 pts)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Certified Respiratory Home Remedies -->
+    <section id="tab-remedy" class="grid-2 hidden">
+      <div class="m-card">
+        <div class="card-title-row">
+          <span class="card-title">🍵 AYUSH-Aligned Herbal Infusions</span>
+          <span style="font-size:0.74rem;color:var(--yellow);">Throat & Airway Care</span>
+        </div>
+
+        <div class="visual-card">
+          <div class="botanical-art" style="background:rgba(250,204,21,0.1);border-color:rgba(250,204,21,0.3);">
+            <svg width="46" height="46" viewBox="0 0 64 64">
+              <path d="M16 28 H48 V40 C48 48, 40 54, 32 54 C24 54, 16 48, 16 40 Z" fill="#f59e0b"/>
+              <path d="M24 20 C24 14, 28 14, 28 20 M32 18 C32 12, 36 12, 36 18 M40 20 C40 14, 44 14, 44 20" stroke="#fde047" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          <div style="display:grid;gap:0.35rem;">
+            <strong>1. Tulsi, Ginger & Black Pepper Kadha</strong>
+            <p style="font-size:0.8rem;color:var(--subtle);">Ingredients: 6 Tulsi leaves, ½ inch crushed ginger, 3 peppercorns, 1 tsp honey</p>
+            <ol class="step-list">
+              <li>Boil Tulsi, ginger, and crushed black pepper in 2 cups water for 7 minutes.</li>
+              <li>Strain into a cup, let cool slightly, and stir in 1 tsp pure honey.</li>
+              <li>Sip warm in the morning to soothe particulate throat irritation.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="visual-card">
+          <div class="botanical-art" style="background:rgba(250,204,21,0.1);border-color:rgba(250,204,21,0.3);">
+            <svg width="46" height="46" viewBox="0 0 64 64">
+              <rect x="18" y="24" width="28" height="8" rx="4" transform="rotate(-25 32 28)" fill="#d97706"/>
+              <rect x="18" y="34" width="28" height="8" rx="4" transform="rotate(20 32 38)" fill="#b45309"/>
+            </svg>
+          </div>
+          <div style="display:grid;gap:0.35rem;">
+            <strong>2. Mulethi (Licorice Root) Soothing Tea</strong>
+            <p style="font-size:0.8rem;color:var(--subtle);">Ingredients: 1-inch Mulethi stick (or ½ tsp powder), 2 crushed cardamoms</p>
+            <ol class="step-list">
+              <li>Simmer crushed Mulethi root and cardamom in 1.5 cups water for 5 minutes.</li>
+              <li>Strain and sip warm after dusty commutes to coat dry vocal cords.</li>
+              <li>Avoid excess intake if managing high blood pressure.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="visual-card">
+          <div class="botanical-art" style="background:rgba(251,146,60,0.12);border-color:rgba(251,146,60,0.3);">
+            <svg width="46" height="46" viewBox="0 0 64 64">
+              <rect x="20" y="18" width="24" height="36" rx="6" fill="#fbbf24"/>
+              <rect x="20" y="18" width="24" height="8" rx="3" fill="#fef3c7"/>
+            </svg>
+          </div>
+          <div style="display:grid;gap:0.35rem;">
+            <strong>3. Haldi Golden Milk (Night Recovery)</strong>
+            <p style="font-size:0.8rem;color:var(--subtle);">Ingredients: 150 ml warm milk, ½ tsp organic turmeric, pinch of black pepper</p>
+            <ol class="step-list">
+              <li>Whisk turmeric and black pepper into warm milk before bedtime.</li>
+              <li>Supports overnight anti-inflammatory airway comfort.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="m-card">
+        <div class="card-title-row">
+          <span class="card-title">💨 Steam, Nasal Barrier & Rinse Protocols</span>
+          <span style="font-size:0.74rem;color:var(--accent);">Post-Exposure Care</span>
+        </div>
+
+        <div class="visual-card">
+          <div class="botanical-art" style="background:rgba(56,189,248,0.1);border-color:rgba(56,189,248,0.3);">
+            <svg width="46" height="46" viewBox="0 0 64 64">
+              <path d="M14 34 H50 L45 50 H19 Z" fill="#38bdf8"/>
+              <path d="M22 26 Q25 18 22 12 M32 24 Q35 16 32 10 M42 26 Q45 18 42 12" stroke="#bae6fd" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            </svg>
+          </div>
+          <div style="display:grid;gap:0.35rem;">
+            <strong>1. Ajwain & Mint Steam Inhalation (भाप लेना)</strong>
+            <p style="font-size:0.8rem;color:var(--subtle);">Ingredients: 1 tsp roasted Ajwain (carom seeds), 4 fresh mint leaves, hot water</p>
+            <ol class="step-list">
+              <li>Add Ajwain and mint leaves to a bowl of hot steaming water.</li>
+              <li>Cover head with a towel and inhale gently for 5 minutes after returning indoors.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="visual-card">
+          <div class="botanical-art" style="background:rgba(56,189,248,0.1);border-color:rgba(56,189,248,0.3);">
+            <svg width="46" height="46" viewBox="0 0 64 64">
+              <path d="M32 12 C22 28, 18 36, 18 42 A14 14 0 0 0 46 42 C46 36, 42 28, 32 12 Z" fill="#7dd3fc"/>
+            </svg>
+          </div>
+          <div style="display:grid;gap:0.35rem;">
+            <strong>2. Isotonic Saline Nasal Rinse / Drops</strong>
+            <p style="font-size:0.8rem;color:var(--subtle);">Ingredients: Sterile saline drops or boiled-and-cooled water with non-iodized salt</p>
+            <ol class="step-list">
+              <li>Use sterile pharmacy saline spray/drops to flush trapped PM2.5 dust from nostrils.</li>
+              <li>Always use distilled or previously boiled & cooled water—never raw tap water.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="visual-card">
+          <div class="botanical-art" style="background:rgba(250,204,21,0.1);border-color:rgba(250,204,21,0.3);">
+            <svg width="46" height="46" viewBox="0 0 64 64">
+              <circle cx="32" cy="36" r="14" fill="#eab308"/>
+              <path d="M32 14 L26 26 H38 Z" fill="#fef08a"/>
+            </svg>
+          </div>
+          <div style="display:grid;gap:0.35rem;">
+            <strong>3. Pratimarsha Nasya (2-Drop Nasal Dust Shield)</strong>
+            <p style="font-size:0.8rem;color:var(--subtle);">Ingredients: Pure sesame oil, cow ghee, or AYUSH Anu Tailam</p>
+            <ol class="step-list">
+              <li>Apply 1–2 drops inside each nostril in the morning before stepping outside.</li>
+              <li>Forms a light lipid barrier that helps trap coarse dust particles.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="info-tile" style="border-color:rgba(248,113,113,0.35);">
+          <strong style="color:#fca5a5;">⚕️ Medical Safety Note</strong>
+          <span style="font-size:0.82rem;color:var(--muted);">Traditional wellness remedies support comfort during mild smog irritation and do not replace prescribed inhalers or emergency medical care. Consult a doctor promptly for wheezing, chest tightness, or persistent breathlessness.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Timeframe Rewards (0-5 to 1,00,00,000), 9-Type Material Badges & Community Wall -->
+    <section id="tab-community" class="grid-2 hidden">
+      <div class="m-card">
+        <span class="card-title">⏱️ Timeframe Reward Milestones (0–5 to 1,00,00,000)</span>
+        <div class="scope-tabs" id="periodTabs">
+          <button class="scope-btn active" onclick="setPeriod('day', this)">Day (0–100)</button>
+          <button class="scope-btn" onclick="setPeriod('week', this)">Week (100–1.5K)</button>
+          <button class="scope-btn" onclick="setPeriod('month', this)">Month (1.5K–15K)</button>
+          <button class="scope-btn" onclick="setPeriod('quarter', this)">Quarterly (15K–1.5L)</button>
+          <button class="scope-btn" onclick="setPeriod('half', this)">Half-Year (1.5L–25L)</button>
+          <button class="scope-btn" onclick="setPeriod('year', this)">Year (25L–1 Cr)</button>
+        </div>
+        <div class="checklist" id="periodMilestones"></div>
+
+        <span class="card-title" style="margin-top:0.4rem;">📸 Community Green Wall (+50 pts)</span>
+        <input class="field-input" type="file" id="mediaUpload" accept="image/*,video/*" />
+        <input class="field-input" type="text" id="mediaCaption" placeholder="Caption (e.g., Planted 2 Neem saplings in Sector 4)" />
+        <button class="pill-btn green" onclick="publishCommunityMedia()">Post Photo / Video Proof (+50 pts)</button>
+        <div class="media-grid" id="communityFeed"></div>
+      </div>
+
+      <div class="m-card">
+        <div class="card-title-row">
+          <span class="card-title">🏅 Material Badge Categories (9 Varieties Each)</span>
+          <span style="font-size:0.75rem;color:var(--yellow);">Tier 1 = 500 pts · Tier 2 = 1,500 pts</span>
+        </div>
+        <div class="scope-tabs" id="materialTabs">
+          <button class="scope-btn active" onclick="setMaterialCat(0, this)">🪵 Wood</button>
+          <button class="scope-btn" onclick="setMaterialCat(1, this)">⛓️ Iron</button>
+          <button class="scope-btn" onclick="setMaterialCat(2, this)">⚙️ Steel</button>
+          <button class="scope-btn" onclick="setMaterialCat(3, this)">🥉 Bronze</button>
+          <button class="scope-btn" onclick="setMaterialCat(4, this)">🥈 Silver</button>
+          <button class="scope-btn" onclick="setMaterialCat(5, this)">🥇 Gold</button>
+          <button class="scope-btn" onclick="setMaterialCat(6, this)">💠 Platinum</button>
+          <button class="scope-btn" onclick="setMaterialCat(7, this)">💎 Diamond</button>
+        </div>
+        <div class="badge-grid-9" id="materialBadgeGrid"></div>
+
+        <span class="card-title" style="margin-top:0.4rem;">🌍 Multi-Tier Group Leaderboard</span>
+        <div class="scope-tabs" id="rankTabs">
+          <button class="scope-btn active" onclick="setRankScope('local', this)">Local</button>
+          <button class="scope-btn" onclick="setRankScope('regional', this)">Regional</button>
+          <button class="scope-btn" onclick="setRankScope('state', this)">State (MP)</button>
+          <button class="scope-btn" onclick="setRankScope('national', this)">National</button>
+          <button class="scope-btn" onclick="setRankScope('international', this)">International</button>
+        </div>
+        <div class="info-tile" id="leaderboardBox"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: Society Group-Buy -->
     <section id="tab-bulk" class="grid-2 hidden">
       <div class="m-card">
         <span class="card-title">Society & RWA Bulk-Buy Calculator</span>
-        <p style="font-size:0.86rem;color:var(--muted);">
-          Pool apartment orders for wholesale pricing on HEPA purifiers, N95 family packs, and electric heaters for night guards.
-        </p>
         <div style="display:grid;gap:0.7rem;">
           <div>
             <label style="font-size:0.78rem;color:var(--subtle);" for="houseCount">Participating Households:</label>
@@ -655,98 +906,81 @@
           </div>
         </div>
         <div class="stat-trio">
-          <div class="stat-pill">
-            <div class="stat-num" id="discountPct">22%</div>
-            <div class="stat-cap">Discount</div>
-          </div>
-          <div class="stat-pill">
-            <div class="stat-num" id="unitPrice">₹6,630</div>
-            <div class="stat-cap">Unit Price</div>
-          </div>
-          <div class="stat-pill">
-            <div class="stat-num" id="totalSaved">₹46,750</div>
-            <div class="stat-cap">Total Saved</div>
-          </div>
+          <div class="stat-pill"><div class="stat-num" id="discountPct">22%</div><div class="stat-cap">Discount</div></div>
+          <div class="stat-pill"><div class="stat-num" id="unitPrice">₹6,630</div><div class="stat-cap">Unit Price</div></div>
+          <div class="stat-pill"><div class="stat-num" id="totalSaved">₹46,750</div><div class="stat-cap">Total Saved</div></div>
         </div>
-        <button class="pill-btn primary" onclick="pledgeGroupBuy()">Log Society Pledge (+30 pts)</button>
+        <button class="pill-btn primary" onclick="pledgeGroupBuy()">Log Society Pledge (+250 pts)</button>
       </div>
 
       <div class="m-card">
         <span class="card-title">Shared Senior Clean-Air Lounge</span>
         <div class="info-tile">
           <strong>1. Seal One Clubhouse Room</strong>
-          <span style="font-size:0.84rem;color:var(--muted);">2 shared HEPA units protect up to 30 seniors and infants during peak morning smog (7 AM – 12 PM).</span>
+          <span style="font-size:0.83rem;color:var(--muted);">2 shared HEPA units protect up to 30 seniors and infants during peak morning smog (7 AM – 12 PM).</span>
         </div>
         <div class="info-tile">
           <strong>2. Replace Guard Open Fires</strong>
-          <span style="font-size:0.84rem;color:var(--muted);">Provide electric heaters at society gates so guards avoid burning wood or plastic at night.</span>
+          <span style="font-size:0.83rem;color:var(--muted);">Provide electric heaters at society gates so guards avoid burning wood or plastic at night.</span>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: Shelter & SOS Hub -->
+    <!-- TAB 6: Shelter & SOS -->
     <section id="tab-shelter" class="grid-2 hidden">
       <div class="m-card">
         <span class="card-title">Clean-Air Night Shelter Locator</span>
         <div class="info-tile">
           <strong>Zone A — Central Bus Terminus Rain Basera</strong>
-          <span style="font-size:0.84rem;color:var(--muted);">60 beds · Filtered indoor hall & warm blankets · 24/7 Open</span>
-          <button class="pill-btn" style="width:fit-content;margin-top:0.25rem;" onclick="awardAction('Shelter Referral Logged', 25)">Log Referral (+25 pts)</button>
+          <span style="font-size:0.83rem;color:var(--muted);">60 beds · Filtered indoor hall & warm blankets · 24/7 Open</span>
+          <button class="pill-btn" style="width:fit-content;margin-top:0.25rem;" onclick="awardAction('Shelter Referral Logged', 100)">Log Referral (+100 pts)</button>
         </div>
         <div class="info-tile">
           <strong>Zone B — Railway Station East Relief Camp</strong>
-          <span style="font-size:0.84rem;color:var(--muted);">45 beds · Medical checkup & N95 mask distribution desk</span>
-          <button class="pill-btn" style="width:fit-content;margin-top:0.25rem;" onclick="awardAction('Mask Drop Logged', 25)">Log Mask Drop (+25 pts)</button>
+          <span style="font-size:0.83rem;color:var(--muted);">45 beds · Medical checkup & N95 mask distribution desk</span>
+          <button class="pill-btn" style="width:fit-content;margin-top:0.25rem;" onclick="awardAction('Mask Drop Logged', 100)">Log Mask Drop (+100 pts)</button>
         </div>
       </div>
 
       <div class="m-card">
-        <span class="card-title">NCAP / GRAP SOS & Community Hub</span>
-        <div class="info-tile">
-          <strong>CPCB SAMEER National Helpline</strong>
-          <span style="font-size:0.84rem;color:var(--muted);">Report open garbage burning, road dust, or industrial smoke under NCAP/GRAP.</span>
-          <a href="tel:1800110031" style="text-decoration:none;margin-top:0.25rem;"><button class="pill-btn" style="background:#ef4444;color:#fff;border:none;">Call 1800-11-0031</button></a>
-        </div>
-        <div class="info-tile">
-          <strong>Ward WhatsApp Action Alert</strong>
-          <span style="font-size:0.84rem;color:var(--muted);">Share live AQI guidance and night shelter locations with neighbors.</span>
-          <button class="pill-btn primary" style="width:fit-content;margin-top:0.25rem;" onclick="copyWhatsAppInvite()">Copy WhatsApp Alert</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: Civic Reporting & Points -->
-    <section id="tab-civic" class="grid-2 hidden">
-      <div class="m-card">
-        <span class="card-title">Report Local Pollution Hazard</span>
+        <span class="card-title">NCAP / GRAP SOS & Civic Report</span>
         <select class="field-select" id="hazardType">
           <option value="Open Garbage / Leaf Burning">Open Garbage / Leaf Burning</option>
           <option value="Uncovered Construction Dust">Uncovered Construction Dust</option>
           <option value="Unhoused Citizens Needing Shelter">Unhoused Citizens Needing Shelter</option>
-          <option value="Industrial / Generator Smoke">Industrial / Generator Smoke</option>
         </select>
-        <input class="field-input" type="text" id="hazardLoc" placeholder="Landmark / Ward / Sector (e.g., Vijay Nagar)" />
-        <button class="pill-btn primary" onclick="submitHazardReport()">Dispatch Alert (+40 pts)</button>
+        <input class="field-input" type="text" id="hazardLoc" placeholder="Landmark / Ward (e.g., Main Market)" />
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;">
+          <button class="pill-btn primary" onclick="submitHazardReport()">Dispatch Alert (+150 pts)</button>
+          <a href="tel:1800110031" style="text-decoration:none;"><button class="pill-btn" style="background:#ef4444;color:#fff;border:none;">Call CPCB 1800-11-0031</button></a>
+        </div>
         <div id="recentReports" class="checklist"></div>
-      </div>
-
-      <div class="m-card">
-        <span class="card-title">Civic Badges & Ward Standings</span>
-        <div class="badge-wrap">
-          <span class="m-badge unlocked">Air Scout (0)</span>
-          <span class="m-badge" id="b-50">IAQ Defender (50)</span>
-          <span class="m-badge" id="b-120">Shelter Ally (120)</span>
-          <span class="m-badge" id="b-250">Clean Air Champion (250)</span>
-        </div>
-        <div class="info-tile" id="leaderboardBox">
-          <strong>Society Leaderboard</strong>
-        </div>
       </div>
     </section>
   </main>
 
+  <button class="copilot-fab" onclick="toggleCopilot()">💬 Ask Nio Copilot</button>
+  <div class="copilot-drawer hidden" id="copilotDrawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong>🤖 Nio Air Copilot (Offline AQI Advisor)</strong>
+      <button class="chip" onclick="toggleCopilot()">✕</button>
+    </div>
+    <div class="chat-log" id="chatLog">
+      <div class="chat-msg">Hi! Ask me about outdoor safety, seniors, GRAP rules, or how to reach Tier 1 Wooden Badge (500 pts) up to Diamond (1,00,00,000 pts).</div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
+      <button class="chip" onclick="askPreset('Can seniors walk outside?')">Seniors walk?</button>
+      <button class="chip" onclick="askPreset('Best plants for bedroom?')">Bedroom plants?</button>
+      <button class="chip" onclick="askPreset('How do Wood to Diamond badges work?')">Badge tiers?</button>
+    </div>
+    <div style="display:flex;gap:0.4rem;">
+      <input class="field-input" type="text" id="chatInput" placeholder="Ask any air health question..." onkeydown="if(event.key==='Enter') sendChat()" />
+      <button class="pill-btn primary" onclick="sendChat()">Ask</button>
+    </div>
+  </div>
+
   <footer>
-    Nio Air Copilot · Live GPS/City Telemetry & Offline PWA · Aligned with NCAP & GRAP
+    Nio Air Copilot · Live Telemetry, Natural Bio-Purification & 72-Tier Reward System · Aligned with NCAP & GRAP
   </footer>
 
   <div class="toast" id="toast"></div>
@@ -759,8 +993,209 @@
       lastLiveAQI: null
     };
 
+    let currentLang = 'en';
+    let currentRankScope = 'local';
+    let currentPeriod = 'day';
+    let currentMaterialIdx = 0;
+    let currentAQI = 385;
     let currentHourlySeries = [];
     let currentLabels = [];
+    let sessionMedia = [
+      {
+        type: 'image',
+        caption: 'Planted 3 Neem & Peepal saplings with tree guards in Ward 12',
+        author: 'Greenview Youth Circle · Local',
+        svg: true
+      }
+    ];
+
+    const periodSchedules = {
+      day: [
+        { range: '0 – 5 pts', target: 5, label: 'Daily Starter: First Wet-Mop or Air Check' },
+        { range: '5 – 10 pts', target: 10, label: 'Daily Care: Door-Gap Seal & Window Discipline' },
+        { range: '10 – 20 pts', target: 20, label: 'Daily Shield: Kitchen Exhaust & Steam Check' },
+        { range: '20 – 40 pts', target: 40, label: 'Daily Green: Indoor Bio-Purifier Plant Care' },
+        { range: '40 – 100 pts', target: 100, label: 'Daily Champion: Shelter Referral / Community Alert' }
+      ],
+      week: [
+        { range: '100 – 250 pts', target: 250, label: 'Weekly Consistency: 7-Day IAQ Routine' },
+        { range: '250 – 500 pts', target: 500, label: 'Weekly Milestone: Unlocks Tier 1 Raw Wood Badge (500 pts)' },
+        { range: '500 – 1,500 pts', target: 1500, label: 'Weekly Leader: Unlocks Tier 2 White Wood Badge (1,500 pts)' }
+      ],
+      month: [
+        { range: '1,500 – 5,000 pts', target: 5000, label: 'Monthly Steward: Teak Wood Tier & 4 Weekly Tree Drives' },
+        { range: '5,000 – 15,000 pts', target: 15000, label: 'Monthly Guardian: Mahogany Tier & Society Group-Buy' }
+      ],
+      quarter: [
+        { range: '15,000 – 50,000 pts', target: 50000, label: 'Quarterly Winter Shield: Iron Category Mastery' },
+        { range: '50,000 – 1,50,000 pts', target: 150000, label: 'Quarterly Regional Leader: Steel Category Mastery' }
+      ],
+      half: [
+        { range: '1,50,000 – 5,00,000 pts', target: 500000, label: 'Half-Yearly Eco Alliance: Bronze Category Mastery' },
+        { range: '5,00,000 – 25,00,000 pts', target: 2500000, label: 'Half-Yearly National Impact: Silver & Gold Mastery' }
+      ],
+      year: [
+        { range: '25,00,000 – 50,00,000 pts', target: 5000000, label: 'Yearly Earth Guardian: Platinum Category Mastery' },
+        { range: '50,00,000 – 1,00,00,000 pts', target: 10000000, label: 'Yearly Global Legend: Sovereign Diamond (1 Crore Points)' }
+      ]
+    };
+
+    const badgeCategories = [
+      {
+        name: 'Wood',
+        icon: '🪵',
+        types: [
+          { tier: 'Tier 1', name: 'Raw Wood', pts: 500 },
+          { tier: 'Tier 2', name: 'White Wood', pts: 1500 },
+          { tier: 'Tier 3', name: 'Rosewood', pts: 3000 },
+          { tier: 'Tier 4', name: 'Teak Wood', pts: 5000 },
+          { tier: 'Tier 5', name: 'Sandalwood', pts: 8000 },
+          { tier: 'Tier 6', name: 'Mahogany', pts: 12000 },
+          { tier: 'Tier 7', name: 'Oak Wood', pts: 18000 },
+          { tier: 'Tier 8', name: 'Ebony Wood', pts: 25000 },
+          { tier: 'Tier 9', name: 'Sacred Cedar', pts: 35000 }
+        ]
+      },
+      {
+        name: 'Iron',
+        icon: '⛓️',
+        types: [
+          { tier: 'Tier 1', name: 'Cast Iron', pts: 45000 },
+          { tier: 'Tier 2', name: 'Wrought Iron', pts: 55000 },
+          { tier: 'Tier 3', name: 'Pig Iron', pts: 65000 },
+          { tier: 'Tier 4', name: 'Pure Iron', pts: 75000 },
+          { tier: 'Tier 5', name: 'Forged Iron', pts: 90000 },
+          { tier: 'Tier 6', name: 'Galvanized Iron', pts: 105000 },
+          { tier: 'Tier 7', name: 'Meteoric Iron', pts: 120000 },
+          { tier: 'Tier 8', name: 'Titanium Iron', pts: 135000 },
+          { tier: 'Tier 9', name: 'Sovereign Iron', pts: 150000 }
+        ]
+      },
+      {
+        name: 'Steel',
+        icon: '⚙️',
+        types: [
+          { tier: 'Tier 1', name: 'Carbon Steel', pts: 175000 },
+          { tier: 'Tier 2', name: 'Mild Steel', pts: 200000 },
+          { tier: 'Tier 3', name: 'Alloy Steel', pts: 230000 },
+          { tier: 'Tier 4', name: 'Stainless Steel', pts: 260000 },
+          { tier: 'Tier 5', name: 'Spring Steel', pts: 300000 },
+          { tier: 'Tier 6', name: 'Tool Steel', pts: 340000 },
+          { tier: 'Tier 7', name: 'Damascus Steel', pts: 380000 },
+          { tier: 'Tier 8', name: 'Surgical Steel', pts: 420000 },
+          { tier: 'Tier 9', name: 'Aerospace Steel', pts: 460000 }
+        ]
+      },
+      {
+        name: 'Bronze',
+        icon: '🥉',
+        types: [
+          { tier: 'Tier 1', name: 'Classic Bronze', pts: 500000 },
+          { tier: 'Tier 2', name: 'Tin Bronze', pts: 560000 },
+          { tier: 'Tier 3', name: 'Silicon Bronze', pts: 620000 },
+          { tier: 'Tier 4', name: 'Aluminum Bronze', pts: 690000 },
+          { tier: 'Tier 5', name: 'Phosphor Bronze', pts: 760000 },
+          { tier: 'Tier 6', name: 'Manganese Bronze', pts: 840000 },
+          { tier: 'Tier 7', name: 'Bell Bronze', pts: 920000 },
+          { tier: 'Tier 8', name: 'Imperial Bronze', pts: 1000000 },
+          { tier: 'Tier 9', name: 'Celestial Bronze', pts: 1100000 }
+        ]
+      },
+      {
+        name: 'Silver',
+        icon: '🥈',
+        types: [
+          { tier: 'Tier 1', name: 'Coin Silver', pts: 1250000 },
+          { tier: 'Tier 2', name: 'Britannia Silver', pts: 1400000 },
+          { tier: 'Tier 3', name: 'Sterling Silver', pts: 1550000 },
+          { tier: 'Tier 4', name: 'Fine Silver', pts: 1700000 },
+          { tier: 'Tier 5', name: 'Argentium Silver', pts: 1850000 },
+          { tier: 'Tier 6', name: 'Tarnish-Free Silver', pts: 2000000 },
+          { tier: 'Tier 7', name: 'Lunar Silver', pts: 2150000 },
+          { tier: 'Tier 8', name: 'Royal Silver', pts: 2300000 },
+          { tier: 'Tier 9', name: 'Astral Silver', pts: 2500000 }
+        ]
+      },
+      {
+        name: 'Gold',
+        icon: '🥇',
+        types: [
+          { tier: 'Tier 1', name: '14K Gold', pts: 2750000 },
+          { tier: 'Tier 2', name: '18K Yellow Gold', pts: 3000000 },
+          { tier: 'Tier 3', name: 'Rose Gold', pts: 3250000 },
+          { tier: 'Tier 4', name: 'White Gold', pts: 3500000 },
+          { tier: 'Tier 5', name: 'Green Gold', pts: 3800000 },
+          { tier: 'Tier 6', name: '22K Heritage Gold', pts: 4100000 },
+          { tier: 'Tier 7', name: '24K Pure Gold', pts: 4400000 },
+          { tier: 'Tier 8', name: 'Bullion Gold', pts: 4700000 },
+          { tier: 'Tier 9', name: 'Sovereign Gold', pts: 5000000 }
+        ]
+      },
+      {
+        name: 'Platinum',
+        icon: '💠',
+        types: [
+          { tier: 'Tier 1', name: 'Raw Platinum', pts: 5300000 },
+          { tier: 'Tier 2', name: 'Pure Platinum', pts: 5600000 },
+          { tier: 'Tier 3', name: 'Iridium Platinum', pts: 5900000 },
+          { tier: 'Tier 4', name: 'Ruthenium Platinum', pts: 6200000 },
+          { tier: 'Tier 5', name: 'Cobalt Platinum', pts: 6500000 },
+          { tier: 'Tier 6', name: 'Starlight Platinum', pts: 6800000 },
+          { tier: 'Tier 7', name: 'Grandmaster Platinum', pts: 7100000 },
+          { tier: 'Tier 8', name: 'Aether Platinum', pts: 7300000 },
+          { tier: 'Tier 9', name: 'Apex Platinum', pts: 7500000 }
+        ]
+      },
+      {
+        name: 'Diamond',
+        icon: '💎',
+        types: [
+          { tier: 'Tier 1', name: 'Crystal Diamond', pts: 7800000 },
+          { tier: 'Tier 2', name: 'White Diamond', pts: 8100000 },
+          { tier: 'Tier 3', name: 'Emerald-Cut Diamond', pts: 8400000 },
+          { tier: 'Tier 4', name: 'Blue Hope Diamond', pts: 8700000 },
+          { tier: 'Tier 5', name: 'Pink Star Diamond', pts: 9000000 },
+          { tier: 'Tier 6', name: 'Solaris Diamond', pts: 9300000 },
+          { tier: 'Tier 7', name: 'Koh-i-Noor Diamond', pts: 9600000 },
+          { tier: 'Tier 8', name: 'Eternal Earth Diamond', pts: 9800000 },
+          { tier: 'Tier 9', name: 'Sovereign 1Cr Diamond', pts: 10000000 }
+        ]
+      }
+    ];
+
+    const i18n = {
+      en: {
+        myLoc: '📍 My Location',
+        checkBtn: 'Check',
+        hourlyTitle: 'Hourly Air Quality & 24-Hour Dispersion Curve',
+        tabIaq: '1. Indoor Air & Timer',
+        tabNature: '2. Daily Plants & Trees',
+        tabRemedy: '3. Certified Remedies',
+        tabComm: '4. Rewards, 72 Badges & Rank',
+        tabBulk: '5. Group-Buy',
+        tabShelter: '6. Shelter & SOS'
+      },
+      hi: {
+        myLoc: '📍 मेरी लोकेशन',
+        checkBtn: 'जाँचें',
+        hourlyTitle: 'प्रति घंटा वायु गुणवत्ता और 24-घंटे का ग्राफ',
+        tabIaq: '1. घर की हवा और टाइमर',
+        tabNature: '2. दैनिक पौधे और वृक्ष',
+        tabRemedy: '3. प्रमाणित घरेलू उपचार',
+        tabComm: '4. पुरस्कार, 72 बैज और रैंकिंग',
+        tabBulk: '5. सोसाइटी समूह खरीद',
+        tabShelter: '6. रैन बसेरा और SOS'
+      }
+    };
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'hi' : 'en';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
+      });
+      showToast(currentLang === 'hi' ? 'भाषा हिंदी में बदली गई' : 'Language switched to English');
+    }
 
     function saveState() {
       localStorage.setItem('nio_air_state', JSON.stringify(state));
@@ -809,77 +1244,57 @@
     }
 
     function buildOfflineSeries(baseAqi) {
-      const factors = [
-        1.08, 1.05, 1.02, 1.00, 1.03, 1.09,
-        1.16, 1.22, 1.24, 1.15, 1.02, 0.88,
-        0.78, 0.72, 0.69, 0.73, 0.82, 0.94,
-        1.05, 1.14, 1.20, 1.23, 1.18, 1.12
-      ];
+      const factors = [1.08,1.05,1.02,1.00,1.03,1.09,1.16,1.22,1.24,1.15,1.02,0.88,0.78,0.72,0.69,0.73,0.82,0.94,1.05,1.14,1.20,1.23,1.18,1.12];
       const labels = Array.from({ length: 24 }, (_, h) => `${String(h).padStart(2, '0')}:00`);
       const values = factors.map(f => Math.min(500, Math.max(25, Math.round(baseAqi * f))));
       return { labels, values };
-    }
-
-    function renderHourlyStrip(labels, values) {
-      const strip = document.getElementById('hourlyStrip');
-      strip.innerHTML = labels.map((lbl, idx) => {
-        const val = values[idx];
-        const hr = parseInt(lbl.split(':')[0] || '0', 10);
-        const isSafe = hr >= 13 && hr <= 16;
-        return `
-          <div class="hour-tile ${isSafe ? 'safe-slot' : ''}">
-            <span class="hour-time">${lbl}</span>
-            <span class="hour-emoji">${getHourEmoji(lbl, val)}</span>
-            <span class="hour-aqi" style="color:${getAQIColor(val)};">${val}</span>
-          </div>
-        `;
-      }).join('');
     }
 
     function updateIndicatorsAndChart(labels, values, pm25Val) {
       currentLabels = labels;
       currentHourlySeries = values;
 
-      let maxVal = -1, maxIdx = 0;
-      let minVal = 9999, minIdx = 0;
-      let sum = 0;
-
+      let maxVal = -1, maxIdx = 0, minVal = 9999, minIdx = 0, sum = 0;
       values.forEach((v, idx) => {
         sum += v;
         if (v > maxVal) { maxVal = v; maxIdx = idx; }
         if (v < minVal) { minVal = v; minIdx = idx; }
       });
 
-      const avg = Math.round(sum / values.length);
-      const whoRatio = (pm25Val / 15).toFixed(1);
-
       document.getElementById('indPeak').textContent = `${maxVal} (${labels[maxIdx]})`;
       document.getElementById('indLow').textContent = `${minVal} (${labels[minIdx]})`;
-      document.getElementById('indAvg').textContent = `${avg} AQI`;
-      document.getElementById('indWho').textContent = `${whoRatio}x Limit`;
+      document.getElementById('indAvg').textContent = `${Math.round(sum / values.length)} AQI`;
+      document.getElementById('indWho').textContent = `${(pm25Val / 15).toFixed(1)}x Limit`;
 
-      renderHourlyStrip(labels, values);
+      document.getElementById('hourlyStrip').innerHTML = labels.map((lbl, idx) => {
+        const val = values[idx];
+        const hr = parseInt(lbl.split(':')[0] || '0', 10);
+        const isSafe = hr >= 13 && hr <= 16;
+        return `
+          <div class="hour-tile ${isSafe ? 'safe-slot' : ''}">
+            <span style="font-size:0.74rem;color:var(--muted);">${lbl}</span>
+            <span style="font-size:1.15rem;">${getHourEmoji(lbl, val)}</span>
+            <span style="font-size:0.86rem;font-weight:700;color:${getAQIColor(val)};">${val}</span>
+          </div>
+        `;
+      }).join('');
+
       drawAQIChart();
     }
 
     function drawAQIChart() {
       const canvas = document.getElementById('aqiChart');
       if (!canvas || !currentHourlySeries.length) return;
-
       const dpr = window.devicePixelRatio || 1;
       const rect = canvas.parentElement.getBoundingClientRect();
       canvas.width = (rect.width - 12) * dpr;
       canvas.height = (rect.height - 12) * dpr;
-
       const ctx = canvas.getContext('2d');
       ctx.scale(dpr, dpr);
 
-      const W = canvas.width / dpr;
-      const H = canvas.height / dpr;
+      const W = canvas.width / dpr, H = canvas.height / dpr;
       const padL = 34, padR = 14, padT = 14, padB = 22;
-      const plotW = W - padL - padR;
-      const plotH = H - padT - padB;
-
+      const plotW = W - padL - padR, plotH = H - padT - padB;
       ctx.clearRect(0, 0, W, H);
 
       const maxScale = Math.max(450, ...currentHourlySeries);
@@ -889,10 +1304,8 @@
       const idx13 = currentLabels.findIndex(l => l.startsWith('13:'));
       const idx16 = currentLabels.findIndex(l => l.startsWith('16:'));
       if (idx13 !== -1 && idx16 !== -1 && idx16 > idx13) {
-        const x1 = xFor(idx13);
-        const x2 = xFor(idx16);
         ctx.fillStyle = 'rgba(125, 211, 252, 0.12)';
-        ctx.fillRect(x1, padT, x2 - x1, plotH);
+        ctx.fillRect(xFor(idx13), padT, xFor(idx16) - xFor(idx13), plotH);
       }
 
       [100, 200, 300, 400].forEach(val => {
@@ -900,67 +1313,44 @@
         const y = yFor(val);
         ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
         ctx.setLineDash([4, 4]);
-        ctx.beginPath();
-        ctx.moveTo(padL, y);
-        ctx.lineTo(W - padR, y);
-        ctx.stroke();
-
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
         ctx.setLineDash([]);
-        ctx.fillStyle = '#94a3b8';
-        ctx.font = '10px sans-serif';
-        ctx.fillText(val, 4, y + 3);
+        ctx.fillStyle = '#94a3b8'; ctx.font = '10px sans-serif'; ctx.fillText(val, 4, y + 3);
       });
-
-      const grad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
-      grad.addColorStop(0, 'rgba(125, 211, 252, 0.28)');
-      grad.addColorStop(1, 'rgba(125, 211, 252, 0.01)');
-
-      ctx.beginPath();
-      currentHourlySeries.forEach((v, i) => {
-        const x = xFor(i);
-        const y = yFor(v);
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      });
-      ctx.lineTo(xFor(currentHourlySeries.length - 1), padT + plotH);
-      ctx.lineTo(xFor(0), padT + plotH);
-      ctx.closePath();
-      ctx.fillStyle = grad;
-      ctx.fill();
 
       ctx.beginPath();
       ctx.lineWidth = 2.5;
       ctx.strokeStyle = '#7dd3fc';
       currentHourlySeries.forEach((v, i) => {
-        const x = xFor(i);
-        const y = yFor(v);
-        if (i === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
+        const x = xFor(i), y = yFor(v);
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       });
       ctx.stroke();
 
       currentHourlySeries.forEach((v, i) => {
-        const x = xFor(i);
-        const y = yFor(v);
-
-        ctx.beginPath();
-        ctx.arc(x, y, 3.4, 0, Math.PI * 2);
-        ctx.fillStyle = getAQIColor(v);
-        ctx.fill();
-
+        const x = xFor(i), y = yFor(v);
+        ctx.beginPath(); ctx.arc(x, y, 3.3, 0, Math.PI * 2);
+        ctx.fillStyle = getAQIColor(v); ctx.fill();
         if (i % 4 === 0) {
-          ctx.fillStyle = '#94a3b8';
-          ctx.font = '10px sans-serif';
+          ctx.fillStyle = '#94a3b8'; ctx.font = '10px sans-serif';
           ctx.fillText(currentLabels[i], x - 12, H - 5);
         }
       });
     }
 
-    function renderHeroCard(aqi, locationTitle, updatedText, particulatesText) {
+    function renderHeroCard(aqi, locationTitle, updatedText, particulatesText, weatherObj) {
+      currentAQI = aqi;
       document.getElementById('aqiValue').textContent = aqi;
       document.getElementById('heroLocation').textContent = locationTitle;
       document.getElementById('heroUpdated').textContent = updatedText;
       document.getElementById('heroParticulates').textContent = particulatesText;
+
+      if (weatherObj) {
+        document.getElementById('wTemp').textContent = `🌡️ Temp: ${weatherObj.temp}°C`;
+        document.getElementById('wHum').textContent = `💧 Humidity: ${weatherObj.hum}%`;
+        const disp = weatherObj.wind < 8 ? 'Low Dispersion' : 'Good Breeze';
+        document.getElementById('wWind').textContent = `🌬️ Wind: ${weatherObj.wind} km/h (${disp})`;
+      }
 
       const pct = Math.min(98, Math.max(2, (aqi / 500) * 100));
       document.getElementById('spectrumMarker').style.left = `${pct}%`;
@@ -973,76 +1363,26 @@
 
       let cfg;
       if (aqi <= 100) {
-        cfg = {
-          label: 'Good · Standard Protocol',
-          bg: '#4ade80',
-          fg: '#052e16',
-          grad: 'linear-gradient(145deg, #0d3b3e 0%, #112d42 50%, #131b2e 100%)',
-          emoji: '☀️',
-          sky: 'Clear & Breathable',
-          advice: 'Air quality is good. Keep daily wet-mopping active to prevent indoor dust buildup.'
-        };
+        cfg = { label: 'Good · Standard Protocol', bg: '#4ade80', fg: '#052e16', grad: 'linear-gradient(145deg, #0d3b3e 0%, #112d42 50%, #131b2e 100%)', emoji: '☀️', sky: 'Clear & Breathable', advice: 'Air quality is good. Keep daily wet-mopping and indoor plant watering active.' };
       } else if (aqi <= 200) {
-        cfg = {
-          label: 'GRAP Stage I · Moderate',
-          bg: '#facc15',
-          fg: '#422006',
-          grad: 'linear-gradient(145deg, #3f3214 0%, #2b2623 50%, #131b2e 100%)',
-          emoji: '⛅',
-          sky: 'Light Urban Haze',
-          advice: 'Keep windows closed during peak traffic; wet-mop floors once daily.'
-        };
+        cfg = { label: 'GRAP Stage I · Moderate', bg: '#facc15', fg: '#422006', grad: 'linear-gradient(145deg, #3f3214 0%, #2b2623 50%, #131b2e 100%)', emoji: '⛅', sky: 'Light Urban Haze', advice: 'Keep windows closed during peak traffic; wet-mop floors once daily.' };
       } else if (aqi <= 300) {
-        cfg = {
-          label: 'GRAP Stage II · Poor',
-          bg: '#fb923c',
-          fg: '#431407',
-          grad: 'linear-gradient(145deg, #4a2515 0%, #311d24 50%, #131b2e 100%)',
-          emoji: '🌥️',
-          sky: 'Moderate Smog Layer',
-          advice: 'Restrict outdoor exertion for seniors and children; sprinkle water on dusty lanes.'
-        };
+        cfg = { label: 'GRAP Stage II · Poor', bg: '#fb923c', fg: '#431407', grad: 'linear-gradient(145deg, #4a2515 0%, #311d24 50%, #131b2e 100%)', emoji: '🌥️', sky: 'Moderate Smog Layer', advice: 'Restrict outdoor exertion for seniors and children; sprinkle water on dusty lanes.' };
       } else if (aqi <= 400) {
-        cfg = {
-          label: 'GRAP Stage III · Severe',
-          bg: '#f87171',
-          fg: '#450a0a',
-          grad: 'linear-gradient(145deg, #451a24 0%, #2a1628 48%, #131b2e 100%)',
-          emoji: '🌫️',
-          sky: 'Dense Winter Smog',
-          advice: 'Seal indoor gaps, wet-mop floors, and route unhoused citizens to night shelters.'
-        };
+        cfg = { label: 'GRAP Stage III · Severe', bg: '#f87171', fg: '#450a0a', grad: 'linear-gradient(145deg, #451a24 0%, #2a1628 48%, #131b2e 100%)', emoji: '🌫️', sky: 'Dense Winter Smog', advice: 'Seal indoor gaps, wet-mop floors, and route unhoused citizens to night shelters.' };
       } else {
-        cfg = {
-          label: 'GRAP Stage IV · Emergency',
-          bg: '#c084fc',
-          fg: '#2e1065',
-          grad: 'linear-gradient(145deg, #35184a 0%, #241536 48%, #131b2e 100%)',
-          emoji: '⚠️',
-          sky: 'Hazardous Inversion',
-          advice: 'Strict indoor isolation; activate shared society clean-air lounges and SOS dispatch.'
-        };
+        cfg = { label: 'GRAP Stage IV · Emergency', bg: '#c084fc', fg: '#2e1065', grad: 'linear-gradient(145deg, #35184a 0%, #241536 48%, #131b2e 100%)', emoji: '⚠️', sky: 'Hazardous Inversion', advice: 'Strict indoor isolation; activate shared society clean-air lounges and SOS dispatch.' };
       }
 
-      badge.textContent = cfg.label;
-      badge.style.background = cfg.bg;
-      badge.style.color = cfg.fg;
-      hero.style.background = cfg.grad;
-      emoji.textContent = cfg.emoji;
-      sky.textContent = cfg.sky;
-      advice.textContent = cfg.advice;
+      badge.textContent = cfg.label; badge.style.background = cfg.bg; badge.style.color = cfg.fg;
+      hero.style.background = cfg.grad; emoji.textContent = cfg.emoji; sky.textContent = cfg.sky; advice.textContent = cfg.advice;
     }
 
     function applyManualPreset() {
       const val = parseInt(document.getElementById('profileSelect').value, 10);
       if (!val) return;
       const pm25 = indianAQIToPM25(val);
-      renderHeroCard(
-        val,
-        'Offline Simulation Mode',
-        'Preset scenario · Works 100% without internet',
-        `Est. PM2.5: ${pm25} µg/m³`
-      );
+      renderHeroCard(val, 'Offline Simulation Mode', 'Preset scenario · Works 100% without internet', `Est. PM2.5: ${pm25} µg/m³`, { temp: 16, hum: 74, wind: 5.2 });
       const series = buildOfflineSeries(val);
       updateIndicatorsAndChart(series.labels, series.values, pm25);
     }
@@ -1053,16 +1393,25 @@
     }
 
     async function fetchAQIByCoords(lat, lon, placeLabel) {
-      document.getElementById('heroUpdated').textContent = `Syncing live telemetry for ${placeLabel}...`;
+      document.getElementById('heroUpdated').textContent = `Syncing live air & weather telemetry for ${placeLabel}...`;
       try {
-        const url = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=pm2_5,pm10&hourly=pm2_5&forecast_days=1&timezone=auto`;
-        const res = await fetch(url);
-        const data = await res.json();
+        const [aqRes, wxRes] = await Promise.all([
+          fetch(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=pm2_5,pm10&hourly=pm2_5&forecast_days=1&timezone=auto`),
+          fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m`)
+        ]);
+        const data = await aqRes.json();
+        const wxData = await wxRes.json();
+
         const pm25 = data.current.pm2_5;
         const pm10 = data.current.pm10;
         const aqi = pm25ToIndianAQI(pm25);
-        const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        const weatherObj = wxData.current ? {
+          temp: Math.round(wxData.current.temperature_2m),
+          hum: Math.round(wxData.current.relative_humidity_2m),
+          wind: wxData.current.wind_speed_10m
+        } : { temp: 20, hum: 60, wind: 8.0 };
 
+        const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         const hourlyTimes = (data.hourly && data.hourly.time) ? data.hourly.time.slice(0, 24) : [];
         const hourlyPM = (data.hourly && data.hourly.pm2_5) ? data.hourly.pm2_5.slice(0, 24) : [];
 
@@ -1072,35 +1421,25 @@
           values = hourlyPM.map(v => pm25ToIndianAQI(v || pm25));
         } else {
           const fallback = buildOfflineSeries(aqi);
-          labels = fallback.labels;
-          values = fallback.values;
+          labels = fallback.labels; values = fallback.values;
         }
 
         const updatedText = `Live Telemetry · Updated ${timeStr}`;
         const particulatesText = `PM2.5: ${pm25} µg/m³ · PM10: ${pm10} µg/m³`;
-
         document.getElementById('profileSelect').value = '';
-        state.lastLiveAQI = { aqi, placeLabel, updatedText, particulatesText, labels, values, pm25 };
+        state.lastLiveAQI = { aqi, placeLabel, updatedText, particulatesText, labels, values, pm25, weatherObj };
         saveState();
 
-        renderHeroCard(aqi, placeLabel, updatedText, particulatesText);
+        renderHeroCard(aqi, placeLabel, updatedText, particulatesText, weatherObj);
         updateIndicatorsAndChart(labels, values, pm25);
         showToast(`Updated ${placeLabel}: ${aqi} AQI`);
       } catch (err) {
-        showToast('Offline — showing cached or preset air quality.');
-        if (state.lastLiveAQI) {
-          const c = state.lastLiveAQI;
-          renderHeroCard(c.aqi, c.placeLabel, `Cached Offline · ${c.updatedText}`, c.particulatesText);
-          updateIndicatorsAndChart(c.labels, c.values, c.pm25);
-        }
+        showToast('Offline — showing cached or preset telemetry.');
       }
     }
 
     function detectMyLocation() {
-      if (!navigator.geolocation) {
-        showToast('Geolocation not supported; search a city instead.');
-        return;
-      }
+      if (!navigator.geolocation) return showToast('Geolocation unavailable; search a city instead.');
       document.getElementById('heroUpdated').textContent = 'Requesting GPS permission...';
       navigator.geolocation.getCurrentPosition(
         async (pos) => {
@@ -1110,44 +1449,31 @@
             const geoRes = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${latitude}&lon=${longitude}`);
             const geoData = await geoRes.json();
             const addr = geoData.address || {};
-            const city = addr.city || addr.town || addr.village || addr.county || '';
-            const stateName = addr.state || '';
-            if (city) label = stateName ? `${city}, ${stateName}` : city;
+            const city = addr.city || addr.town || addr.village || '';
+            if (city) label = addr.state ? `${city}, ${addr.state}` : city;
           } catch (_) {}
           fetchAQIByCoords(latitude, longitude, label);
         },
-        () => {
-          showToast('Location permission denied — tap a city chip instead.');
-          document.getElementById('heroUpdated').textContent = 'GPS unavailable · Search any city above';
-        },
-        { timeout: 8000 }
+        () => showToast('GPS blocked — tap a city chip above.')
       );
     }
 
     async function searchCityAQI() {
       const query = document.getElementById('cityInput').value.trim();
-      if (!query) {
-        showToast('Type a city name first (e.g., Indore, Delhi).');
-        return;
-      }
-      document.getElementById('heroUpdated').textContent = `Finding "${query}"...`;
+      if (!query) return showToast('Enter a city name first.');
       try {
         const res = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=1&language=en&format=json`);
         const data = await res.json();
-        if (!data.results || !data.results.length) {
-          showToast(`City "${query}" not found.`);
-          return;
-        }
+        if (!data.results || !data.results.length) return showToast(`City "${query}" not found.`);
         const place = data.results[0];
-        const label = [place.name, place.admin1].filter(Boolean).join(', ');
-        fetchAQIByCoords(place.latitude, place.longitude, label);
-      } catch (err) {
+        fetchAQIByCoords(place.latitude, place.longitude, [place.name, place.admin1].filter(Boolean).join(', '));
+      } catch (_) {
         showToast('Unable to search while offline.');
       }
     }
 
     function switchTab(tabId, btn) {
-      ['iaq', 'bulk', 'shelter', 'civic'].forEach(id => {
+      ['iaq', 'nature', 'remedy', 'community', 'bulk', 'shelter'].forEach(id => {
         document.getElementById('tab-' + id).classList.add('hidden');
       });
       document.getElementById('tab-' + tabId).classList.remove('hidden');
@@ -1157,31 +1483,22 @@
 
     function updateVentilationClock() {
       const now = new Date();
-      const start = new Date(now);
-      start.setHours(13, 0, 0, 0);
-      const end = new Date(now);
-      end.setHours(16, 0, 0, 0);
-
+      const start = new Date(now); start.setHours(13, 0, 0, 0);
+      const end = new Date(now); end.setHours(16, 0, 0, 0);
       const statusEl = document.getElementById('windowStatus');
       const labelEl = document.getElementById('timerLabel');
       const clockEl = document.getElementById('ventTimer');
 
       let diffMs = 0;
       if (now >= start && now < end) {
-        statusEl.textContent = 'SAFE WINDOW OPEN';
-        statusEl.style.color = '#86efac';
-        statusEl.style.borderColor = '#4ade80';
-        labelEl.textContent = 'Safe Window Closes In';
-        diffMs = end - now;
+        statusEl.textContent = 'SAFE WINDOW OPEN'; statusEl.style.color = '#86efac';
+        labelEl.textContent = 'Safe Window Closes In'; diffMs = end - now;
       } else {
-        statusEl.textContent = 'KEEP SEALED';
-        statusEl.style.color = '#fca5a5';
-        statusEl.style.borderColor = '#f87171';
+        statusEl.textContent = 'KEEP SEALED'; statusEl.style.color = '#fca5a5';
         labelEl.textContent = 'Next Safe Window (1:00 PM) In';
         if (now >= end) start.setDate(start.getDate() + 1);
         diffMs = start - now;
       }
-
       const hrs = String(Math.floor(diffMs / 3600000)).padStart(2, '0');
       const mins = String(Math.floor((diffMs % 3600000) / 60000)).padStart(2, '0');
       const secs = String(Math.floor((diffMs % 60000) / 1000)).padStart(2, '0');
@@ -1192,159 +1509,252 @@
     function startFlushTimer() {
       clearInterval(flushInterval);
       let remaining = 15 * 60;
-      const bar = document.getElementById('flushBar');
-      const clock = document.getElementById('flushClock');
-      bar.classList.remove('hidden');
-      showToast('15-minute air flush started!');
-
+      document.getElementById('flushBar').classList.remove('hidden');
       flushInterval = setInterval(() => {
         remaining--;
         const m = String(Math.floor(remaining / 60)).padStart(2, '0');
         const s = String(remaining % 60).padStart(2, '0');
-        clock.textContent = `${m}:${s}`;
-        if (remaining <= 0) {
-          clearInterval(flushInterval);
-          clock.textContent = '00:00 — SEAL NOW';
-          showToast('Flush complete! Seal windows now.');
-        }
+        document.getElementById('flushClock').textContent = `${m}:${s}`;
+        if (remaining <= 0) { clearInterval(flushInterval); document.getElementById('flushClock').textContent = '00:00 — SEAL NOW'; }
       }, 1000);
     }
 
     function completeTask(taskId, pts) {
-      if (state.completedTasks.includes(taskId)) {
-        showToast('Task already logged today!');
-        return;
-      }
+      if (state.completedTasks.includes(taskId)) return showToast('Already logged today!');
       state.completedTasks.push(taskId);
       state.points += pts;
-      saveState();
-      applyTaskUI();
-      showToast(`+${pts} Clean Points earned!`);
+      saveState(); applyTaskUI(); showToast(`+${pts} Clean Points earned!`);
     }
 
     function applyTaskUI() {
       state.completedTasks.forEach(id => {
         const el = document.getElementById(id);
-        if (el) {
-          el.classList.add('done');
-          const btn = el.querySelector('button');
-          if (btn) btn.textContent = 'Logged ✓';
-        }
+        if (el) { el.classList.add('done'); const btn = el.querySelector('button'); if (btn) btn.textContent = 'Logged ✓'; }
       });
+    }
+
+    function publishCommunityMedia() {
+      const fileInput = document.getElementById('mediaUpload');
+      const caption = document.getElementById('mediaCaption').value.trim() || 'Clean-Air Plantation & Care Action';
+      const file = fileInput.files[0];
+      if (!file) return showToast('Select an image or short video first.');
+
+      const url = URL.createObjectURL(file);
+      const isVideo = file.type.startsWith('video/');
+      sessionMedia.unshift({
+        type: isVideo ? 'video' : 'image',
+        url,
+        caption,
+        author: 'You · Verified Community Contributor'
+      });
+
+      fileInput.value = '';
+      document.getElementById('mediaCaption').value = '';
+      state.points += 50;
+      saveState();
+      renderCommunityFeed();
+      showToast('Posted to Green Wall (+50 pts)!');
+    }
+
+    function renderCommunityFeed() {
+      const feed = document.getElementById('communityFeed');
+      feed.innerHTML = sessionMedia.map(item => `
+        <div class="media-post">
+          ${item.svg
+            ? `<div style="height:150px;background:linear-gradient(135deg,#064e3b,#0f172a);display:flex;align-items:center;justify-content:center;font-size:3rem;">🌳🌱</div>`
+            : item.type === 'video'
+              ? `<video src="${item.url}" controls muted></video>`
+              : `<img src="${item.url}" alt="Community Action" />`
+          }
+          <div class="media-body">
+            <strong>${item.caption}</strong>
+            <span style="font-size:0.74rem;color:var(--green);">${item.author}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setPeriod(period, btn) {
+      currentPeriod = period;
+      document.querySelectorAll('#periodTabs .scope-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPeriodMilestones();
+    }
+
+    function renderPeriodMilestones() {
+      const pts = state.points;
+      const rows = periodSchedules[currentPeriod] || [];
+      document.getElementById('periodMilestones').innerHTML = rows.map(r => {
+        const done = pts >= r.target;
+        return `
+          <div class="milestone-row ${done ? 'reached' : ''}">
+            <div>
+              <strong style="color:${done ? '#86efac' : 'var(--accent)'};">${r.range}</strong>
+              <div style="color:var(--muted);font-size:0.76rem;">${r.label}</div>
+            </div>
+            <span style="font-weight:700;color:${done ? '#4ade80' : 'var(--subtle)'};">${done ? 'UNLOCKED ✓' : 'IN PROGRESS'}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setMaterialCat(idx, btn) {
+      currentMaterialIdx = idx;
+      document.querySelectorAll('#materialTabs .scope-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderMaterialBadges();
+    }
+
+    function renderMaterialBadges() {
+      const pts = state.points;
+      const cat = badgeCategories[currentMaterialIdx];
+      document.getElementById('materialBadgeGrid').innerHTML = cat.types.map(t => {
+        const unlocked = pts >= t.pts;
+        return `
+          <div class="sub-badge ${unlocked ? 'unlocked' : ''}">
+            <span>${cat.icon} <strong>${t.tier}</strong></span>
+            <span>${t.name}</span>
+            <span style="font-size:0.7rem;color:${unlocked ? '#fde047' : 'var(--subtle)'};">${t.pts.toLocaleString('en-IN')} pts</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setRankScope(scope, btn) {
+      currentRankScope = scope;
+      document.querySelectorAll('#rankTabs .scope-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPoints();
+    }
+
+    function renderPoints() {
+      const pts = state.points;
+      document.getElementById('userPoints').textContent = pts.toLocaleString('en-IN');
+
+      let currentTitle = 'Starter · Seedling (0 pts)';
+      badgeCategories.forEach(cat => {
+        cat.types.forEach(t => {
+          if (pts >= t.pts) {
+            currentTitle = `${cat.icon} ${cat.name} ${t.tier}: ${t.name}`;
+          }
+        });
+      });
+      document.getElementById('userRank').textContent = currentTitle;
+
+      renderPeriodMilestones();
+      renderMaterialBadges();
+
+      const boards = {
+        local: [
+          { name: 'Greenview Enclave (Ward 12)', pts: 1500 },
+          { name: 'Sunrise Residency (Ward 8)', pts: 500 },
+          { name: 'Your Society / Ward', pts: pts, isUser: true }
+        ],
+        regional: [
+          { name: 'Indore Clean-Air Cluster', pts: 12000 },
+          { name: 'Bhopal Lakefront Cohort', pts: 8000 },
+          { name: 'Your Regional Group', pts: pts + 1500, isUser: true }
+        ],
+        state: [
+          { name: 'Madhya Pradesh Green Warriors', pts: 150000 },
+          { name: 'Malwa Eco-Colony Network', pts: 90000 },
+          { name: 'Your State Cohort (MP)', pts: pts + 25000, isUser: true }
+        ],
+        national: [
+          { name: 'NCR GRAP Rapid Action Guild', pts: 2500000 },
+          { name: 'Central India Bio-Shield', pts: 1250000 },
+          { name: 'Your National Team (India)', pts: pts + 500000, isUser: true }
+        ],
+        international: [
+          { name: 'South Asia Clean Air Alliance', pts: 10000000 },
+          { name: 'Global Youth Climate Coalition', pts: 7500000 },
+          { name: 'Team India — Nio Air Network', pts: pts + 5000000, isUser: true }
+        ]
+      };
+
+      const list = boards[currentRankScope].sort((a, b) => b.pts - a.pts);
+      document.getElementById('leaderboardBox').innerHTML = list.map((s, i) => `
+        <div style="display:flex;justify-content:space-between;font-size:0.84rem;${s.isUser ? 'color:#86efac;font-weight:700;' : 'color:var(--muted);'}">
+          <span>#${i + 1} ${s.name}</span>
+          <span>${s.pts.toLocaleString('en-IN')} pts</span>
+        </div>
+      `).join('');
     }
 
     function calcBulk() {
       const count = Math.max(1, parseInt(document.getElementById('houseCount').value || '1', 10));
       const mrp = parseInt(document.getElementById('itemSelect').value, 10);
-      let disc = 0.08;
-      if (count >= 50) disc = 0.30;
-      else if (count >= 20) disc = 0.22;
-      else if (count >= 10) disc = 0.15;
-
+      const disc = count >= 50 ? 0.30 : count >= 20 ? 0.22 : count >= 10 ? 0.15 : 0.08;
       const unit = Math.round(mrp * (1 - disc));
-      const saved = (mrp - unit) * count;
       document.getElementById('discountPct').textContent = Math.round(disc * 100) + '%';
       document.getElementById('unitPrice').textContent = '₹' + unit.toLocaleString('en-IN');
-      document.getElementById('totalSaved').textContent = '₹' + saved.toLocaleString('en-IN');
+      document.getElementById('totalSaved').textContent = '₹' + ((mrp - unit) * count).toLocaleString('en-IN');
     }
 
-    function pledgeGroupBuy() {
-      state.points += 30;
-      saveState();
-      showToast('+30 Clean Points for Society Pledge!');
-    }
-
-    function awardAction(label, pts) {
-      state.points += pts;
-      saveState();
-      showToast(`${label} (+${pts} pts)`);
-    }
-
-    function copyWhatsAppInvite() {
-      const aqi = document.getElementById('aqiValue').textContent;
-      const loc = document.getElementById('heroLocation').textContent;
-      const msg = `[Nio Air Copilot Alert] ${loc}: AQI is ${aqi}. Keep doors sealed until 1 PM, wet-mop floors, and help route street sleepers to the nearest Rain Basera shelter.`;
-      if (navigator.clipboard) navigator.clipboard.writeText(msg);
-      showToast('WhatsApp alert copied to clipboard!');
-    }
+    function pledgeGroupBuy() { state.points += 250; saveState(); showToast('+250 Clean Points!'); }
+    function awardAction(label, pts) { state.points += pts; saveState(); showToast(`${label} (+${pts} pts)`); }
 
     function submitHazardReport() {
       const type = document.getElementById('hazardType').value;
       const loc = document.getElementById('hazardLoc').value.trim();
-      if (!loc) {
-        showToast('Enter a landmark or ward first.');
-        return;
-      }
-      state.reports.unshift({
-        type,
-        loc,
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-      });
-      state.points += 40;
+      if (!loc) return showToast('Enter a landmark first.');
+      state.reports.unshift({ type, loc, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+      state.points += 150;
       document.getElementById('hazardLoc').value = '';
-      saveState();
-      renderReports();
-      showToast('Civic alert dispatched (+40 pts)!');
+      saveState(); renderReports(); showToast('Civic alert dispatched (+150 pts)!');
     }
 
     function renderReports() {
-      const box = document.getElementById('recentReports');
-      box.innerHTML = state.reports.slice(0, 4).map(r => `
-        <div class="info-tile">
-          <strong>${r.type} — ${r.loc}</strong>
-          <span style="font-size:0.78rem;color:var(--subtle);">Dispatched at ${r.time}</span>
-        </div>
+      document.getElementById('recentReports').innerHTML = state.reports.slice(0, 3).map(r => `
+        <div class="info-tile"><strong>${r.type} — ${r.loc}</strong><span style="font-size:0.76rem;color:var(--subtle);">Logged at ${r.time}</span></div>
       `).join('');
     }
 
-    function renderPoints() {
-      const pts = state.points;
-      document.getElementById('userPoints').textContent = pts;
+    function toggleCopilot() {
+      document.getElementById('copilotDrawer').classList.toggle('hidden');
+    }
 
-      let rank = 'Air Scout';
-      if (pts >= 250) rank = 'Clean Air Champion';
-      else if (pts >= 120) rank = 'Shelter Ally';
-      else if (pts >= 50) rank = 'IAQ Defender';
-      document.getElementById('userRank').textContent = rank;
+    function askPreset(q) {
+      document.getElementById('chatInput').value = q;
+      sendChat();
+    }
 
-      if (pts >= 50) document.getElementById('b-50').classList.add('unlocked');
-      if (pts >= 120) document.getElementById('b-120').classList.add('unlocked');
-      if (pts >= 250) document.getElementById('b-250').classList.add('unlocked');
+    function sendChat() {
+      const inp = document.getElementById('chatInput');
+      const q = inp.value.trim();
+      if (!q) return;
+      const log = document.getElementById('chatLog');
+      log.innerHTML += `<div class="chat-msg" style="border-color:var(--accent);"><strong>You:</strong> ${q}</div>`;
 
-      const standings = [
-        { name: 'Greenview Enclave', pts: 1420 },
-        { name: 'Sunrise Residency', pts: 1180 },
-        { name: 'Your Ward / Society', pts: pts, isUser: true }
-      ].sort((a, b) => b.pts - a.pts);
+      const ql = q.toLowerCase();
+      let reply = `At current AQI (${currentAQI}), keep bedroom doors sealed until the 1–4 PM dispersion window and wet-mop floors.`;
+      if (ql.includes('senior') || ql.includes('walk')) {
+        reply = currentAQI > 200
+          ? `Current AQI is ${currentAQI}. Seniors should avoid morning/night outdoor walks and stay in a sealed room with indoor plants or HEPA filtration.`
+          : `Current AQI is ${currentAQI}, which is mild—short afternoon walks between 1–4 PM are fine.`;
+      } else if (ql.includes('plant') || ql.includes('tree') || ql.includes('bedroom')) {
+        reply = `Snake Plant (releases O₂ at night), Areca Palm, and Peace Lily suit indoor spaces, while Peepal, Neem, Banyan, Arjun, and Ashoka build strong outdoor canopies.`;
+      } else if (ql.includes('badge') || ql.includes('wood') || ql.includes('tier')) {
+        reply = `You progress from 0–5 pts daily milestones up to 1,00,00,000 pts across 8 categories (Wood, Iron, Steel, Bronze, Silver, Gold, Platinum, Diamond)—each with 9 sub-tiers starting with Tier 1 Raw Wood (500 pts) and Tier 2 White Wood (1,500 pts)!`;
+      }
 
-      const lb = document.getElementById('leaderboardBox');
-      lb.innerHTML = '<strong>Society Leaderboard</strong>' + standings.map((s, idx) => `
-        <span style="font-size:0.84rem;${s.isUser ? 'color:#86efac;font-weight:700;' : 'color:var(--muted);'}">
-          ${idx + 1}. ${s.name} — ${s.pts.toLocaleString('en-IN')} pts
-        </span>
-      `).join('');
+      log.innerHTML += `<div class="chat-msg"><strong>Nio Copilot:</strong> ${reply}</div>`;
+      log.scrollTop = log.scrollHeight;
+      inp.value = '';
     }
 
     window.addEventListener('resize', drawAQIChart);
-
-    if (state.lastLiveAQI && state.lastLiveAQI.labels && !navigator.onLine) {
-      const c = state.lastLiveAQI;
-      renderHeroCard(c.aqi, c.placeLabel, `Cached Offline · ${c.updatedText}`, c.particulatesText);
-      updateIndicatorsAndChart(c.labels, c.values, c.pm25);
-    } else {
-      applyManualPreset();
-    }
+    applyManualPreset();
     updateVentilationClock();
     setInterval(updateVentilationClock, 1000);
     calcBulk();
     applyTaskUI();
+    renderCommunityFeed();
     renderReports();
     renderPoints();
 
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      });
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
     }
   </script>
 </body>
