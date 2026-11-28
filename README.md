@@ -1,44 +1,29 @@
 # Nio Air Copilot
 
-**Live & Offline Winter Smog, Indoor Air Quality (IAQ) & Community Action Hub**
+**Live App:** [https://nileshritik2312-cyber.github.io/nio-air-copilot/](https://nileshritik2312-cyber.github.io/nio-air-copilot/)
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-22c55e?style=for-the-badge)](https://nileshritik2312-cyber.github.io/nio-air-copilot/)
-[![PWA Ready](https://img.shields.io/badge/PWA-Offline_Capable-38bdf8?style=for-the-badge)](https://nileshritik2312-cyber.github.io/nio-air-copilot/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-eab308?style=for-the-badge)](LICENSE)
-
-**Live Application:** [https://nileshritik2312-cyber.github.io/nio-air-copilot/](https://nileshritik2312-cyber.github.io/nio-air-copilot/)
+Nio Air Copilot is an offline-first Progressive Web App (PWA) designed to help households, housing societies (RWAs), and local communities monitor real-time air quality, optimize indoor ventilation, adopt natural bio-purifying plants and native trees, follow AYUSH-aligned respiratory care protocols, and coordinate civic clean-air action.
 
 ---
 
-## Problem Statement
+## Core Features
 
-Severe winter smog and temperature inversion across urban and semi-urban India trap hazardous PM2.5 near ground level, disproportionately affecting low-income households, seniors, children, security guards, and unhoused citizens. Most air-quality tools only display raw numbers without actionable, zero-cost indoor protection steps, offline reliability, or community-level coordination.
+### 1. Live & Offline Atmospheric Telemetry
+* **Real-Time Air & Weather Sync:** Fetches live `PM2.5`, `PM10`, temperature (`°C`), relative humidity (`%`), and wind speed (`km/h`) via the Open-Meteo APIs (zero API key required), converting readings into Indian AQI and GRAP stages (Stages I–IV).
+* **24-Hour Dispersion Curve & Hourly Strip:** Visualizes hourly air quality fluctuations on an interactive HTML5 Canvas chart, highlighting the **1:00 PM – 4:00 PM** peak afternoon solar dispersion window.
+* **100% Offline Simulation Mode:** Includes instant offline presets (Good through Emergency GRAP Stage IV) and Service Worker caching (`sw.js`) so the dashboard remains functional without internet access.
 
-**Nio Air Copilot** turns live and offline Graded Response Action Plan (GRAP) air-quality readings into immediate household protocols, 24-hour dispersion insights, collective RWA/society bulk-buying, night-shelter routing, and civic pollution reporting.
+### 2. Bilingual Support & Offline AI Advisor
+* **English / Hindi Toggle (`हिंदी / EN`):** Instantly switches key navigation tabs, telemetry labels, and action controls for inclusive community access.
+* **Ask Nio Copilot Drawer:** Built-in, zero-latency Q&A assistant that provides context-aware guidance for senior citizens, indoor sealing, bedroom plants, GRAP restrictions, and badge progression based on the active city's AQI.
 
----
+### 3. Safe Ventilation Timer & Zero-Cost IAQ Protocol
+* **Live Countdown Clock:** Tracks whether the **1:00 PM – 4:00 PM** safe cross-ventilation window is currently open or closed, paired with a **15-Minute Rapid Air Flush** timer.
+* **Zero-Cost Indoor Checklist:** Gamifies high-impact household habits—wet-mopping floors (instead of dry sweeping), damp-towel door-gap sealing, and kitchen exhaust ventilation.
 
-## Key Features
+### 4. Daily Bio-Purifiers & Weekly Native Tree Drives
+* **Daily Indoor Bio-Purifiers:** Illustrated guides and care steps for NASA-studied indoor air-filtering plants (**Snake Plant**, **Areca Palm**, and **Peace Lily**).
+* **Weekly Native Tree Drives:** Step-by-step plantation guides for oxygen-rich, dust-trapping native canopy trees (**Peepal & Neem**, **Banyan**, and **Arjun & Ashoka**).
 
-1. **Live GPS & City AQI with Offline Fallback:** Fetches real-time PM2.5/PM10 readings via Open-Meteo and reverse geocoding for the user's current GPS location or any searched Indian city, converting measurements into Indian NAQI (0–500) and GRAP Stages I–IV—with automatic offline fallback presets.
-2. **24-Hour Diurnal Smog Curve & Threshold Indicators:** Renders a lightweight HTML5 Canvas trend graph plotting hourly AQI values against GRAP threshold lines, highlighting the **1:00 PM – 4:00 PM Safe Ventilation Window**, 24h peak smog hour, best ventilation dip, 24h mean AQI, and PM2.5 vs. WHO safe limit ratio.
-3. **Safe Ventilation Window & 15-Minute Rapid Flush Timer:** Tracks the afternoon solar dispersion window (`1:00 PM – 4:00 PM`) with a live countdown and built-in 15-minute air-flush timer so households ventilate only when outdoor smog dips.
-4. **Zero-Cost Instant IAQ Checklist:** Actionable indoor PM2.5 reduction protocols (wet-mopping instead of dry sweeping, damp towel door-gap sealing, kitchen exhaust verification, and natural bio-filter placement).
-5. **Society & RWA Group-Buy Calculator:** Calculates tiered wholesale discounts (up to 30%) when apartments pool orders for True HEPA H13 purifiers, N95 family packs, and oil-free electric heaters for night security guards, alongside a Shared Senior Clean-Air Lounge blueprint.
-6. **Unhoused Night Shelter & NCAP/GRAP SOS Hub:** Routes vulnerable street sleepers to verified night shelters (*Rain Baseras*), provides one-tap access to the CPCB SAMEER helpline (`1800-11-0031`), and copies ready-to-share WhatsApp community alerts.
-7. **Civic Hazard Reporting & Zero-Budget Clean Points:** Lets residents log open garbage burning or uncovered construction dust, earn persistent `localStorage` Clean Points, unlock civic badges (*Air Scout* to *Clean Air Champion*), and climb a live ward leaderboard without cash payouts.
-
----
-
-## Architecture & Offline PWA Design
-
-Nio Air Copilot is built as a zero-dependency, lightweight Progressive Web App (PWA) designed to run smoothly on entry-level smartphones and older hardware even during network outages:
-
-```text
-nio-air-copilot/
-├── index.html      # Complete single-file UI, HTML5 Canvas chart, live AQI fetcher, and offline state engine
-├── manifest.json   # Web App Manifest for standalone mobile/desktop installation
-├── sw.js           # Network-first Service Worker caching core assets for full offline operation
-├── icon.svg        # Custom Nio Air Copilot vector emblem & browser favicon
-├── LICENSE         # MIT Open-Source License
-└── README.md       # Project documentation
+### 5. AYUSH-Aligned Respiratory Home Remedies
+* **Step-by-Step Care Cards:** Illustrated ingredient breakdowns and preparation instructions for **Tulsi-Ginger-Black Pepper Kadha**, **Mulethi Soothing Tea**, **Haldi Golden Milk**, **Ajwain & Mint Steam Inhalation**, **Isotonic Saline Nasal Rinse
