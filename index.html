@@ -603,6 +603,7 @@
       <button class="nav-pill" onclick="switchTab('community', this)" data-i18n="tabComm">4. Rewards, 72 Badges & Rank</button>
       <button class="nav-pill" onclick="switchTab('bulk', this)" data-i18n="tabBulk">5. Group-Buy</button>
       <button class="nav-pill" onclick="switchTab('shelter', this)" data-i18n="tabShelter">6. Shelter & SOS</button>
+      <button class="nav-pill" onclick="switchTab('map', this)" data-i18n="tabMap">7. Live Air Map</button>
     </nav>
 
     <!-- TAB 1 -->
@@ -1026,6 +1027,37 @@
         <div id="recentReports" class="checklist"></div>
       </div>
     </section>
+
+    <!-- TAB 7: Interactive Air & Shelter Map -->
+    <section id="tab-map" class="m-card hidden">
+      <div class="card-title-row">
+        <span class="card-title">🗺️ Interactive Air Quality, Plantation & Shelter Map</span>
+        <span id="mapCoordsLabel" style="font-size:0.78rem;color:var(--accent);">22.72°N, 75.86°E · Indore, Madhya Pradesh</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;">
+        <button class="pill-btn primary" onclick="syncMapToActiveLocation()">Sync to Active City / GPS</button>
+        <a id="externalMapLink" href="https://www.openstreetmap.org/?mlat=22.7196&mlon=75.8577#map=13/22.7196/75.8577" target="_blank" rel="noopener" style="text-decoration:none;">
+          <button class="pill-btn">Open Full Map ↗</button>
+        </a>
+      </div>
+      <div id="mapFrameWrap" style="width:100%;height:330px;border-radius:18px;overflow:hidden;border:1px solid var(--border);background:var(--surface-solid);">
+        <iframe
+          id="osmFrame"
+          title="Nio Air Interactive Map"
+          width="100%"
+          height="100%"
+          style="border:0;"
+          loading="lazy"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=75.7577%2C22.6596%2C75.9577%2C22.7796&layer=mapnik&marker=22.7196%2C75.8577">
+        </iframe>
+      </div>
+      <div class="info-tile">
+        <strong>📍 Active Zone & Civic Pins</strong>
+        <span id="mapZoneSummary" style="font-size:0.82rem;color:var(--muted);">
+          Pin centered on active telemetry coordinates. Use this view to coordinate ward-level tree drives, night shelter referrals, and low-emission safe corridors.
+        </span>
+      </div>
+    </section>
   </main>
 
   <button class="copilot-fab" onclick="toggleCopilot()" data-i18n="copilotFab">💬 Ask Nio Copilot</button>
@@ -1035,7 +1067,7 @@
       <button class="chip" onclick="toggleCopilot()">✕</button>
     </div>
     <div class="chat-log" id="chatLog">
-      <div class="chat-msg">Hi! Ask me about 24h peak smog, best ventilation dip, weather/wind, seniors, bedroom plants, remedies, or Wood-to-Diamond badges.</div>
+      <div class="chat-msg">Hi! Ask me about 24h peak smog, best ventilation dip, weather/wind, seniors, bedroom plants, remedies, map coordinates, or Wood-to-Diamond badges.</div>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
       <button class="chip" onclick="askPreset('24h peak smog')">Peak smog?</button>
@@ -1069,6 +1101,7 @@
     let currentPeriod = 'day';
     let currentMaterialIdx = 0;
     let currentAQI = 385;
+    let currentCoords = { lat: 22.7196, lon: 75.8577, label: 'Indore, Madhya Pradesh' };
     let currentHourlySeries = [];
     let currentLabels = [];
     let sessionMedia = [
@@ -1254,7 +1287,8 @@
         tabRemedy: '3. Certified Remedies',
         tabComm: '4. Rewards, 72 Badges & Rank',
         tabBulk: '5. Group-Buy',
-        tabShelter: '6. Shelter & SOS'
+        tabShelter: '6. Shelter & SOS',
+        tabMap: '7. Live Air Map'
       },
       hi: {
         myLoc: '📍 मेरी लोकेशन',
@@ -1275,7 +1309,8 @@
         tabRemedy: '3. प्रमाणित घरेलू उपचार',
         tabComm: '4. पुरस्कार, 72 बैज और रैंकिंग',
         tabBulk: '5. सोसाइटी समूह खरीद',
-        tabShelter: '6. रैन बसेरा और SOS'
+        tabShelter: '6. रैन बसेरा और SOS',
+        tabMap: '7. लाइव एयर मैप'
       },
       mr: {
         myLoc: '📍 माझे स्थान',
@@ -1296,7 +1331,8 @@
         tabRemedy: '3. प्रमाणित घरगुती उपाय',
         tabComm: '4. बक्षिसे, 72 बॅज आणि रँक',
         tabBulk: '5. सोसायटी समूह खरेदी',
-        tabShelter: '6. निवारा आणि SOS'
+        tabShelter: '6. निवारा आणि SOS',
+        tabMap: '7. लाईव्ह एअर मॅप'
       },
       gu: {
         myLoc: '📍 મારું સ્થાન',
@@ -1317,7 +1353,8 @@
         tabRemedy: '3. પ્રમાણિત ઘરેલુ ઉપચાર',
         tabComm: '4. પુરસ્કારો, 72 બેજ અને રેન્ક',
         tabBulk: '5. સોસાયટી જૂથ ખરીદી',
-        tabShelter: '6. આશ્રયસ્થાન અને SOS'
+        tabShelter: '6. આશ્રયસ્થાન અને SOS',
+        tabMap: '7. લાઈવ એર મેપ'
       },
       bn: {
         myLoc: '📍 আমার অবস্থান',
@@ -1338,7 +1375,8 @@
         tabRemedy: '3. ঘরোয়া প্রতিকার',
         tabComm: '4. পুরস্কার, ৭২ ব্যাজ ও র‍্যাঙ্ক',
         tabBulk: '5. সোসাইটি গ্রুপ-বাই',
-        tabShelter: '6. আশ্রয়কেন্দ্র ও SOS'
+        tabShelter: '6. আশ্রয়কেন্দ্র ও SOS',
+        tabMap: '7. লাইভ এয়ার ম্যাপ'
       },
       ta: {
         myLoc: '📍 எனது இடம்',
@@ -1359,7 +1397,8 @@
         tabRemedy: '3. வீட்டு வைத்தியம்',
         tabComm: '4. வெகுமதிகள் & 72 பேட்ஜ்கள்',
         tabBulk: '5. குழு கொள்முதல்',
-        tabShelter: '6. தங்குமிடம் & SOS'
+        tabShelter: '6. தங்குமிடம் & SOS',
+        tabMap: '7. நேரடி காற்று வரைபடம்'
       },
       es: {
         myLoc: '📍 Mi ubicación',
@@ -1380,7 +1419,8 @@
         tabRemedy: '3. Remedios respiratorios',
         tabComm: '4. Recompensas, 72 insignias y ranking',
         tabBulk: '5. Compra grupal',
-        tabShelter: '6. Refugio y SOS'
+        tabShelter: '6. Refugio y SOS',
+        tabMap: '7. Mapa aéreo en vivo'
       },
       fr: {
         myLoc: '📍 Ma position',
@@ -1401,7 +1441,8 @@
         tabRemedy: '3. Remèdes respiratoires',
         tabComm: '4. Récompenses, 72 badges et classement',
         tabBulk: '5. Achat groupé',
-        tabShelter: '6. Refuge et SOS'
+        tabShelter: '6. Refuge et SOS',
+        tabMap: '7. Carte de l’air en direct'
       }
     };
 
@@ -1442,6 +1483,43 @@
       t.textContent = msg;
       t.classList.add('show');
       setTimeout(() => t.classList.remove('show'), 3000);
+    }
+
+    function syncMapToActiveLocation() {
+      const { lat, lon, label } = currentCoords;
+      const dLon = 0.10, dLat = 0.06;
+      const minLon = (lon - dLon).toFixed(4);
+      const minLat = (lat - dLat).toFixed(4);
+      const maxLon = (lon + dLon).toFixed(4);
+      const maxLat = (lat + dLat).toFixed(4);
+
+      const coordText = `${lat.toFixed(2)}°N, ${lon.toFixed(2)}°E · ${label}`;
+      document.getElementById('mapCoordsLabel').textContent = coordText;
+      document.getElementById('externalMapLink').href = `https://www.openstreetmap.org/?mlat=${lat.toFixed(4)}&mlon=${lon.toFixed(4)}#map=13/${lat.toFixed(4)}/${lon.toFixed(4)}`;
+      document.getElementById('mapZoneSummary').textContent = `Pinned at ${coordText} (Current AQI: ${currentAQI}). Coordinate ward tree drives, Rain Basera shelter referrals, and low-emission corridors around this zone.`;
+
+      const wrap = document.getElementById('mapFrameWrap');
+      if (!navigator.onLine) {
+        wrap.innerHTML = `
+          <div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.45rem;padding:1.25rem;text-align:center;">
+            <span style="font-size:2.2rem;">🗺️</span>
+            <strong>Offline Map Pin: ${coordText}</strong>
+            <span style="font-size:0.82rem;color:var(--muted);">Active AQI: ${currentAQI} · Reconnect briefly to pan live OpenStreetMap tiles.</span>
+          </div>
+        `;
+      } else {
+        wrap.innerHTML = `
+          <iframe
+            id="osmFrame"
+            title="Nio Air Interactive Map"
+            width="100%"
+            height="100%"
+            style="border:0;"
+            loading="lazy"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=${minLon}%2C${minLat}%2C${maxLon}%2C${maxLat}&layer=mapnik&marker=${lat.toFixed(4)}%2C${lon.toFixed(4)}">
+          </iframe>
+        `;
+      }
     }
 
     function pm25ToIndianAQI(pm) {
@@ -1615,6 +1693,7 @@
 
       badge.textContent = cfg.label; badge.style.background = cfg.bg; badge.style.color = cfg.fg;
       emoji.textContent = cfg.emoji; sky.textContent = cfg.sky; advice.textContent = cfg.advice;
+      syncMapToActiveLocation();
     }
 
     function applyManualPreset() {
@@ -1632,6 +1711,7 @@
     }
 
     async function fetchAQIByCoords(lat, lon, placeLabel) {
+      currentCoords = { lat, lon, label: placeLabel };
       document.getElementById('heroUpdated').textContent = `Syncing live air & weather telemetry for ${placeLabel}...`;
       try {
         const [aqRes, wxRes] = await Promise.all([
@@ -1666,13 +1746,14 @@
         const updatedText = `Live Telemetry · Updated ${timeStr}`;
         const particulatesText = `PM2.5: ${pm25} µg/m³ · PM10: ${pm10} µg/m³`;
         document.getElementById('profileSelect').value = '';
-        state.lastLiveAQI = { aqi, placeLabel, updatedText, particulatesText, labels, values, pm25, weatherObj };
+        state.lastLiveAQI = { aqi, placeLabel, updatedText, particulatesText, labels, values, pm25, weatherObj, coords: currentCoords };
         saveState();
 
         renderHeroCard(aqi, placeLabel, updatedText, particulatesText, weatherObj);
         updateIndicatorsAndChart(labels, values, pm25);
         showToast(`Updated ${placeLabel}: ${aqi} AQI`);
       } catch (err) {
+        syncMapToActiveLocation();
         showToast('Offline — showing cached or preset telemetry.');
       }
     }
@@ -1712,12 +1793,13 @@
     }
 
     function switchTab(tabId, btn) {
-      ['iaq', 'nature', 'remedy', 'community', 'bulk', 'shelter'].forEach(id => {
+      ['iaq', 'nature', 'remedy', 'community', 'bulk', 'shelter', 'map'].forEach(id => {
         document.getElementById('tab-' + id).classList.add('hidden');
       });
       document.getElementById('tab-' + tabId).classList.remove('hidden');
       document.querySelectorAll('.nav-pill').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+      if (tabId === 'map') syncMapToActiveLocation();
     }
 
     function updateVentilationClock() {
@@ -1972,7 +2054,8 @@
           remedy: `Try warm Tulsi-Ginger-Black Pepper Kadha, Mulethi tea, or 5-minute Ajwain-Mint steam inhalation (Tab 3). Seek medical care if you feel wheezing or chest tightness.`,
           badge: `You currently have ${pts} pts. Milestones run from 0–5 pts daily up to 1,00,00,000 pts across 8 categories (Wood, Iron, Steel, Bronze, Silver, Gold, Platinum, Diamond)—starting with Tier 1 Raw Wood (500 pts) and Tier 2 White Wood (1,500 pts).`,
           grap: `Current AQI is ${currentAQI}: 101–200 triggers GRAP I, 201–300 GRAP II, 301–400 GRAP III (construction/demolition curbs), and 401+ GRAP IV emergency measures.`,
-          default: `${city} is at ${currentAQI} AQI (Peak: ${peak}, Best Dip: ${low}). Ask about "24h peak smog", "best ventilation", "weather", "plants", "remedies", or "badge tiers".`
+          map: `Open Tab 7 (Live Air Map) to view the interactive map pin for ${city} (${currentCoords.lat.toFixed(2)}°N, ${currentCoords.lon.toFixed(2)}°E).`,
+          default: `${city} is at ${currentAQI} AQI (Peak: ${peak}, Best Dip: ${low}). Ask about "24h peak smog", "best ventilation", "weather", "plants", "remedies", "map", or "badge tiers".`
         },
         hi: {
           peak: `${city} में 24 घंटे का अधिकतम स्मॉग ${peak} है और औसत ${avg} (WHO सीमा का ${who}) है।`,
@@ -1983,9 +2066,10 @@
             : `AQI ${currentAQI} सामान्य है; 1:00 PM से 4:00 PM के बीच हल्की सैर की जा सकती है।`,
           plant: `कमरे के लिए स्नेक प्लांट, अरेका पाम और पीस लिली अच्छे हैं; बाहर पीपल, नीम, बरगद, अर्जुन और अशोक लगाएँ।`,
           remedy: `तुलसी-अदरक-काली मिर्च काढ़ा, मुलेठी चाय या अजवाइन-पुदीना भाप लें (टैब 3)। साँस फूलने पर डॉक्टर से संपर्क करें।`,
-          badge: `आपके पास अभी ${pts} अंक हैं। 0–5 से 1,00,00,000 अंकों तक 8 श्रेणियों (वुड, आयरन, स्टील, ब्रॉन्ज़, सिल्वर, गोल्ड, प्लैटिनम, डायमंड) व 9 उप-स्तरों में बैज मिलते हैं (टैयर 1 रॉ वुड = 500 अंक)।`,
+          badge: `आपके पास अभी ${pts} अंक हैं। 0–5 से 1,00,00,000 अंकों तक 8 श्रेणियों व 9 उप-स्तरों में बैज मिलते हैं (टैयर 1 रॉ वुड = 500 अंक)।`,
           grap: `वर्तमान AQI ${currentAQI} है। 301–400 पर GRAP III और 401+ पर GRAP IV के सख्त नियम लागू होते हैं।`,
-          default: `${city} का AQI ${currentAQI} है (अधिकतम: ${peak}, सबसे कम: ${low})। आप अधिकतम स्मॉग, वेंटिलेशन, मौसम, पौधे, उपचार या बैज के बारे में पूछ सकते हैं।`
+          map: `${city} का लाइव मैप देखने के लिए टैब 7 (Live Air Map) खोलें।`,
+          default: `${city} का AQI ${currentAQI} है (अधिकतम: ${peak}, सबसे कम: ${low})।`
         },
         mr: {
           peak: `${city} मध्ये 24 तासातील कमाल धुरके ${peak} असून सरासरी ${avg} (${who}) आहे.`,
@@ -1993,10 +2077,11 @@
           weather: `${city} हवामान: ${temp}, ${hum}, आणि ${wind}.`,
           senior: `सध्याचा AQI ${currentAQI} आहे; ज्येष्ठांनी व लहान मुलांनी धुरक्याच्या वेळी बाहेर जाणे टाळावे.`,
           plant: `घरासाठी स्नेक प्लांट, अरेका पाम व पीस लिली आणि बाहेर पिंपळ, कडुलिंब, वड व अर्जुन लावा.`,
-          remedy: `तुळशी-आले-काळी मिरी काढा किंवा ओवा-पुदिना वाफ घ्या (टॅब 3). त्रास वाढल्यास डॉक्टरांचा सल्ला घ्या.`,
-          badge: `तुमचे सध्या ${pts} गुण आहेत. 0–5 ते 1,00,00,000 गुणांपर्यंत 8 श्रेणी व 9 उप-टप्पे आहेत (टियर 1 रॉ वुड = 500 गुण).`,
-          grap: `सध्याचा AQI ${currentAQI} आहे (GRAP टप्पे 101 पासून सुरू होतात).`,
-          default: `${city} AQI: ${currentAQI} (कमाल: ${peak}, किमान: ${low}). धुरके, वायुवीजन, रोपे, उपाय किंवा बॅजबद्दल विचारा.`
+          remedy: `तुळशी-आले-काळी मिरी काढा किंवा ओवा-पुदिना वाफ घ्या (टॅब 3).`,
+          badge: `तुमचे सध्या ${pts} गुण आहेत. 0–5 ते 1,00,00,000 गुणांपर्यंत 8 श्रेणी व 9 उप-टप्पे आहेत.`,
+          grap: `सध्याचा AQI ${currentAQI} आहे.`,
+          map: `${city} चा नकाशा पाहण्यासाठी टॅब 7 उघडा.`,
+          default: `${city} AQI: ${currentAQI} (कमाल: ${peak}, किमान: ${low}).`
         },
         gu: {
           peak: `${city} માં 24 કલાકનો મહત્તમ ધુમ્મસ ${peak} અને સરેરાશ ${avg} (${who}) છે.`,
@@ -2004,9 +2089,10 @@
           weather: `${city} હવામાન: ${temp}, ${hum}, અને ${wind}.`,
           senior: `હાલ AQI ${currentAQI} છે; વડીલો અને બાળકોએ પ્રદૂષણમાં બહાર જવાનું ટાળવું.`,
           plant: `ઘર માટે સ્નેક પ્લાન્ટ, એરેકા પામ અને પીસ લિલી; બહાર પીપળો, લીમડો અને વડ વાવો.`,
-          remedy: `તુલસી-આદુ-મરીનો ઉકાળો અથવા અજમો-ફુદીનાની વરાળ લો (ટેબ 3). શ્વાસમાં તકલીફ હોય તો ડોક્ટરને મળો.`,
-          badge: `તમારા હાલ ${pts} પોઈન્ટ્સ છે. 0–5 થી 1,00,00,000 સુધી 8 કેટેગરી અને 9 સબ-ટાયર છે (ટાયર 1 રો વુડ = 500 પોઈન્ટ્સ).`,
+          remedy: `તુલસી-આદુ-મરીનો ઉકાળો અથવા અજમો-ફુદીનાની વરાળ લો (ટેબ 3).`,
+          badge: `તમારા હાલ ${pts} પોઈન્ટ્સ છે.`,
           grap: `હાલનો AQI ${currentAQI} છે.`,
+          map: `${city} નો નકશો જોવા માટે ટેબ 7 ખોલો.`,
           default: `${city} AQI: ${currentAQI} (મહત્તમ: ${peak}, શ્રેષ્ઠ સમય: ${low}).`
         },
         bn: {
@@ -2015,9 +2101,10 @@
           weather: `${city} আবহাওয়া: ${temp}, ${hum}, এবং ${wind}।`,
           senior: `বর্তমান AQI ${currentAQI}। বয়স্ক ও শিশুদের ধোঁয়াশায় বাইরে না যাওয়াই ভালো।`,
           plant: `ঘরে স্নেক প্ল্যান্ট, এরিকা পাম ও পিস লিলি এবং বাইরে বট, নিম ও অশ্বত্থ গাছ লাগান।`,
-          remedy: `তুলসী-আদা-গোলমরিচের কাঢ়া বা জোয়ান-পুদিনার ভাপ নিন (ট্যাব ৩)। শ্বাসকষ্টে চিকিৎসকের পরামর্শ নিন।`,
-          badge: `আপনার বর্তমান পয়েন্ট ${pts}। ০–৫ থেকে ১,০০,০০,০০০ পয়েন্ট পর্যন্ত ৮টি বিভাগ ও ৯টি উপ-স্তর রয়েছে।`,
+          remedy: `তুলসী-আদা-গোলমরিচের কাঢ়া বা জোয়ান-পুদিনার ভাপ নিন (ট্যাব ৩)।`,
+          badge: `আপনার বর্তমান পয়েন্ট ${pts}।`,
           grap: `বর্তমান AQI ${currentAQI}।`,
+          map: `${city}-এর মানচিত্র দেখতে ট্যাব ৭ খুলুন।`,
           default: `${city} AQI: ${currentAQI} (সর্বোচ্চ: ${peak}, সর্বনিম্ন: ${low})।`
         },
         ta: {
@@ -2027,8 +2114,9 @@
           senior: `தற்போதைய AQI ${currentAQI}. முதியவர்கள் மற்றும் குழந்தைகள் கவனமாக இருக்க வேண்டும்.`,
           plant: `உள்ளே ஸ்னேக் பிளான்ட், அரேகா பாம்; வெளியே அரச மரம், வேம்பு, ஆலமரம் நடவும்.`,
           remedy: `துளசி-இஞ்சி-மிளகு கஷாயம் அல்லது ஓமம்-புதினா ஆவி பிடிக்கவும் (தாவல் 3).`,
-          badge: `உங்கள் தற்போதைய புள்ளிகள் ${pts}. 0–5 முதல் 1,00,00,000 வரை 8 பிரிவுகள் மற்றும் 9 நிலைகள் உள்ளன.`,
+          badge: `உங்கள் தற்போதைய புள்ளிகள் ${pts}.`,
           grap: `தற்போதைய AQI ${currentAQI}.`,
+          map: `${city} வரைபடத்தைக் காண தாவல் 7-ஐத் திறக்கவும்.`,
           default: `${city} AQI: ${currentAQI} (உச்சம்: ${peak}, குறைவு: ${low}).`
         },
         es: {
@@ -2038,8 +2126,9 @@
           senior: `Con AQI ${currentAQI}, los adultos mayores y niños deben limitar la exposición exterior.`,
           plant: `En interiores: lengua de suegra, palma areca y lirio de paz; en exteriores: neem, higuera y banyan.`,
           remedy: `Prueba infusión de tulsi, jengibre y pimienta o vapor con ajwain y menta (Pestaña 3).`,
-          badge: `Tienes ${pts} pts. La escala va de 0–5 hasta 1,00,00,000 pts en 8 categorías × 9 niveles.`,
+          badge: `Tienes ${pts} pts.`,
           grap: `AQI actual: ${currentAQI}.`,
+          map: `Abre la Pestaña 7 para ver el mapa interactivo de ${city}.`,
           default: `${city} AQI: ${currentAQI} (Pico: ${peak}, Mínimo: ${low}).`
         },
         fr: {
@@ -2048,9 +2137,10 @@
           weather: `Météo à ${city} : ${temp}, ${hum} et ${wind}.`,
           senior: `À ${currentAQI} AQI, les personnes âgées et enfants doivent éviter l’air extérieur chargé.`,
           plant: `En intérieur : sansevieria, palmier areca et lis de paix ; en extérieur : neem, figuier et banian.`,
-          remedy: `Tisane gingembre-tulsi ou inhalation de vapeur (Onglet 3). Consultez un médecin en cas de gêne respiratoire.`,
-          badge: `Vous avez ${pts} pts. Progression de 0–5 à 1,00,00,000 pts sur 8 catégories × 9 sous-niveaux.`,
+          remedy: `Tisane gingembre-tulsi ou inhalation de vapeur (Onglet 3).`,
+          badge: `Vous avez ${pts} pts.`,
           grap: `AQI actuel : ${currentAQI}.`,
+          map: `Ouvrez l’onglet 7 pour voir la carte interactive de ${city}.`,
           default: `${city} AQI : ${currentAQI} (Pic : ${peak}, Creux : ${low}).`
         }
       };
@@ -2096,6 +2186,8 @@
         topic = 'badge';
       } else if (ql.includes('grap') || ql.includes('rule') || ql.includes('stage')) {
         topic = 'grap';
+      } else if (ql.includes('map') || ql.includes('gps') || ql.includes('location') || ql.includes('मैप') || ql.includes('नकाशा') || ql.includes('mapa') || ql.includes('carte')) {
+        topic = 'map';
       }
 
       const reply = localizeReply(topic, data);
